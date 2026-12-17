@@ -1,0 +1,46 @@
+{
+  "name": "쿵짝 퍼레이드",
+  "short_name": "쿵짝 퍼레이드",
+  "description": "제빵사가 되어 주방 악단을 이끌어요. 반죽 그릇 북, 냄비뚜껑, 거품기가 늘수록 음악이 풍성해지고, 모두 박자에 맞춰 해충 떼를 물리쳐요.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "portrait",
+  "background_color": "#0f1530",
+  "theme_color": "#0f1530",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

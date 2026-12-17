@@ -1,0 +1,46 @@
+{
+  "name": "꿀꺽 타운",
+  "short_name": "꿀꺽 타운",
+  "description": "빵집 탁자 위 디저트 마을에 뚫린 구멍이 되어 도넛카, 진저브레드 집, 케이크 빌딩까지 통째로 삼켜요. 2분 동안 라이벌 구멍 일곱보다 커지면 승리.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "portrait",
+  "background_color": "#1d3b4a",
+  "theme_color": "#1d3b4a",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
