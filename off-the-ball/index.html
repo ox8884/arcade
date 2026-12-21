@@ -1,0 +1,2717 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OFF THE BALL 8 · 빈틈을 만드는 한 수</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="오프 더 볼">
+<meta name="claude:search" content="오프 더 볼은 동료의 침투 경로와 패스 타이밍을 정하는 축구 전술 게임입니다. 수비를 유인하고 오프사이드 라인을 읽어 땅볼, 로빙 패스, 직접 돌파로 세 번의 공격에서 두 골을 노립니다.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#091624;--lime:#deff62;--paper:#f7f8ed;--soft:#adc3cf;--panel:#102130;--edge:#2b4353;--well:#1c3344}
+body{margin:0;background:radial-gradient(ellipse at 50% 35%,#1c3846,#0b1a27 66%,#07101b);color:var(--paper);font:600 15px/1.45 "Malgun Gothic","Apple SD Gothic Neo",sans-serif;user-select:none;-webkit-user-select:none;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+main{max-width:1350px;width:100%;margin:auto}
+button,select,input{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;background:none;padding:0}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:800;letter-spacing:-.03em;line-height:1.25}
+button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid var(--lime);outline-offset:-3px}
+button:disabled,select:disabled,input:disabled{cursor:default;opacity:.45}
+button:active:not(:disabled){transform:translateY(1px)}
+@media(hover:hover){button:not(:disabled):hover,select:hover{filter:brightness(1.16)}}
+header,.brand,.tools,.scenario,.transport,.time-edit,.turns,.rate,.hud,.step,.status{display:flex;align-items:center}
+header{height:64px;padding:0 13px;justify-content:space-between;gap:12px}
+.brand{font:italic 700 31px/1 Impact,"Arial Narrow",sans-serif;letter-spacing:.015em;white-space:nowrap;font-synthesis:style}
+.brand b{font-weight:inherit;color:var(--lime);margin-left:.16em}
+.brand svg{width:1.65em;height:1.15em;margin-right:.22em}
+.tools,.scenario{gap:8px}
+.icon,select,.rate button,#speed,#zero{height:38px;border-radius:8px;background:var(--well)}
+.icon,.rate button,#zero{width:38px}
+.icon svg,.transport svg,.rate svg,#actions svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#sound .quiet,#sound[aria-pressed=false] .loud{display:none}
+#sound[aria-pressed=false] .quiet{display:inline}
+select{font-size:14px;padding:0 10px;color:var(--paper);font-weight:700}
+.scenario strong{display:flex;justify-content:center;align-items:center;gap:10px;min-width:158px;font-size:17px;letter-spacing:-.035em}
+#sceneNo,#time,#speed,#delay{font-family:Bahnschrift,"DIN Alternate","Malgun Gothic",sans-serif;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+#sceneNo{font-size:16px;color:var(--lime)}
+main{display:grid;grid-template-areas:"header" "pitch" "transport" "desk";grid-template-columns:minmax(0,1fr)}
+header{grid-area:header}
+#pitch{grid-area:pitch;position:relative;overflow:hidden;background:#1c8c59;aspect-ratio:1000/686}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair;outline:none}
+.transport{grid-area:transport;gap:11px;padding:12px 14px;background:#0d1b29;border-top:1px solid #365263}
+#play{min-width:120px;height:42px;border-radius:8px;background:var(--lime);color:#10221c;font-size:15px}
+#play svg{width:16px;height:16px}
+#play svg path{fill:currentColor}
+#speed{width:46px;font-size:14px;letter-spacing:0}
+.scrub{position:relative;display:grid;align-items:center;flex:1;height:42px;min-width:45px;--progress:0%}
+#timeline{display:block;appearance:none;margin:0;position:absolute;inset:0;width:100%;height:100%;touch-action:none;z-index:1}
+#timeline::-webkit-slider-runnable-track{background:transparent;height:5px}
+#timeline::-webkit-slider-thumb{appearance:none;height:16px;width:16px;border:2px solid #162b37;border-radius:100%;background:var(--lime);margin-top:-5.5px}
+#timeline::-moz-range-thumb{height:14px;width:14px;border:2px solid #162b37;border-radius:50%;background:var(--lime)}
+.rail{position:relative;height:5px;border-radius:3px;margin:0 8px;background:linear-gradient(to right,var(--lime) var(--progress),#415969 var(--progress))}
+.rail i{position:absolute;top:-3px;height:11px;border-radius:2px;background:#eef5f0}
+#time{font-size:14px;color:#c2d4de;white-space:nowrap}
+#desk{grid-area:desk;display:flex;flex-direction:column;background:var(--panel);padding:16px;gap:13px}
+.hud{gap:13px;justify-content:space-between}
+.turns{gap:6px;flex:1}
+.step{position:relative;min-width:0;flex:1;flex-direction:row;gap:7px;height:43px;color:#c4d6e0;border-radius:8px;background:var(--well)}
+.step span{font-size:13px;white-space:nowrap}
+.step b{display:grid;width:30px;height:29px;place-items:center;background:#235fc4;color:#fff;clip-path:polygon(30% 0,40% 10%,60% 10%,70% 0,100% 17%,92% 42%,80% 37%,80% 100%,20% 100%,20% 37%,8% 42%,0 17%);font:900 16px/1 "Arial Narrow",Arial,sans-serif;padding-top:4px}
+.step[aria-current=true]{color:var(--lime);background:#283e48;outline:1px solid #9ebf57;outline-offset:-1px}
+.step[aria-current=true] b{background:var(--lime);color:var(--ink)}
+.time-edit{justify-content:space-between;gap:12px}
+#when{font-size:13px;color:var(--soft);white-space:nowrap}
+.rate{gap:4px}
+.rate button{width:34px;height:35px}
+.rate output{min-width:54px;text-align:center;color:#f3f8ff;font-size:15px}
+#call{flex:1;min-width:0}
+h1,p{margin:0;word-break:keep-all;overflow-wrap:break-word}
+h1{font-size:19px;letter-spacing:-.035em;line-height:1.35}
+p{font-size:14px;line-height:1.55;margin-top:4px;color:#b8cdd9;font-weight:500;letter-spacing:-.025em}
+#actions{display:grid;grid-template-columns:repeat(var(--count,4),minmax(0,1fr));gap:7px}
+#actions button{padding:10px 7px;background:#233c4e;font-size:14px;min-height:44px;border:1px solid #3b5566;border-radius:8px;white-space:nowrap}
+#actions button.primary{color:#10231a;background:var(--lime);border-color:var(--lime)}
+#actions button[aria-pressed=true]{border-color:#b6df60;color:var(--lime);background:#2a3f3b}
+#actions svg{width:18px;height:18px}
+.status{gap:8px;font-size:12px;color:#b5cbd5;letter-spacing:-.02em;justify-content:space-between}
+.status button{color:var(--paper);font-size:13px;padding:4px 0}
+#loft{display:inline-flex;gap:4px;color:#c6dbe5}
+#loft::before{content:"";display:block;width:11px;height:11px;border:1.5px solid var(--soft);border-radius:3px}
+#loft[aria-pressed=true]{color:var(--lime)}
+#loft[aria-pressed=true]::before{background:var(--lime);box-shadow:inset 0 0 0 2px var(--ink);border-color:var(--lime)}
+#clock,#chain{position:absolute;top:10px;display:flex;align-items:center;gap:5px;background:#091624f5;border:1px solid #425869;border-radius:8px;min-height:40px}
+#clock{left:10px;padding:8px 11px;color:var(--lime);pointer-events:none}
+#clock.urgent{color:#ffb080}
+#clock svg{width:19px;height:19px;stroke:currentColor;stroke-width:2;fill:none}
+#remaining{font:750 22px/1 Bahnschrift,"DIN Alternate",sans-serif;font-variant-numeric:tabular-nums}
+#clock span{font-size:12px;align-self:flex-end;margin-bottom:3px}
+#chain{right:10px;padding:3px 5px;overflow:auto;scrollbar-width:none}
+body[data-mode=compare] #chain{padding:8px 12px;color:var(--lime)}
+body[data-mode=compare] .rail i{display:none}
+body[data-mode=compare] .step:disabled{opacity:.8}
+#chain button{flex:none;position:relative;color:#dceaff;min-width:29px;height:31px;font:800 16px/1 Bahnschrift,"DIN Alternate",sans-serif;border-radius:5px}
+#chain button[aria-current=true]{background:var(--lime);color:var(--ink)}
+#chain button.future{color:#9aafbd}
+#chain i{display:block;flex:none;transform:rotate(45deg);border:solid #85a5ba;border-width:2px 2px 0 0;width:6px;height:6px;margin:0 2px 0 0}
+#chain button:hover:not([aria-current=true]){background:var(--well)}
+.step.scored::after{content:'★';position:absolute;right:3px;top:1px;color:#ffd272;font-size:15px;line-height:1.1}
+#tag{color:var(--lime);font-size:13px;margin-bottom:8px;letter-spacing:.01em}
+body[data-mode=result] #play{color:var(--paper);background:var(--well)}
+.rail i{width:5px;transform:translateX(-50%);box-shadow:0 0 0 1px #112739}
+@media(max-width:964px),(max-height:560px){
+  #tag{display:none}
+  #clock,#chain{top:6px;min-height:31px;border-radius:6px}
+  #clock{left:6px;padding:8px;gap:3px}#clock svg{width:16px;height:16px}
+  #remaining{font-size:17px}#clock span{font-size:10px;margin-bottom:1px}
+  #chain{right:6px;gap:3px;padding:2px 4px}
+  #chain button{font-size:13px;height:26px;min-width:24px}
+  #chain i{width:5px;height:5px}
+}
+@media(max-width:450px){
+  #chain{gap:2px}
+  #chain button{min-width:23px}
+  #chain i{margin:0 1px 0 0}
+  .step.scored::after{font-size:11px}
+}
+#series{position:absolute;left:50%;top:0;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:8px 15px;background:#091624;color:var(--paper);border-radius:0 0 9px 9px;border:1px solid #48616d;border-top:0;pointer-events:none;font:800 15px/1.4 Bahnschrift,"Malgun Gothic",sans-serif;white-space:nowrap}
+#series div{display:flex;gap:5px}
+#series i{position:relative;width:14px;height:14px;border:1px solid #658599;background:#1e3445;border-radius:50%}
+#series i.current{border:2px solid var(--paper)}
+#series i.scored{background:var(--lime);border-color:var(--lime)}
+#series i.stopped{background:#ff8d77;border-color:#ff8d77}
+#series i.stopped::before,#series i.stopped::after{content:"";position:absolute;left:45%;top:10%;background:var(--ink);width:2px;height:80%;transform:rotate(45deg)}
+#series i.stopped::after{transform:rotate(-45deg)}
+#goals,#recall,#burst{color:var(--lime)}
+#burst svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2;width:18px;height:18px}
+#chain{max-width:min(39%,calc(50% - 114px))}
+body[data-mode=result] #actions button:last-child{grid-column:1/-1}
+body[data-mode=result] #actions{grid-template-columns:1fr 1fr}
+#locked{display:none}
+body[data-mode=result] #locked{display:block;color:var(--soft)}
+body[data-mode=result] .status :is(#undo,#loft){display:none}
+body[data-review=true] #series{color:#ffda83}
+#series[data-deciding=true]{background:#2b231a;border-color:#ffcb73;color:#ffda91}
+#series[data-deciding=true] i.current{border-color:#ffcb73;background:#855e21}
+#series[data-deciding=true] #goals{color:var(--paper)}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes matchPoint{50%{transform:scale(1.28);background:#ffcd79}}
+  #series[data-deciding=true] i.current{animation:matchPoint .59s ease-in-out 2}
+}
+@media(max-width:964px),(max-height:560px){
+  #series{padding:8px 10px;gap:7px;font-size:13px}
+  #series i{width:12px;height:12px}
+  #series div{gap:3px}
+  #chain{max-width:calc(50% - 86px)}
+  body[data-mode=result] #actions{grid-template-columns:repeat(var(--count),minmax(0,1fr))}
+  body[data-mode=result] #actions button:last-child{grid-column:auto}
+}
+@media(max-width:450px),(max-height:560px){
+  #series{padding:8px;gap:6px;font-size:12px}
+  #series i{width:10px;height:10px}
+  #chain{max-width:calc(50% - 76px)}
+}
+@media(max-width:365px){
+  #series{gap:4px}
+  #chain{max-width:calc(50% - 69px)}
+}
+[hidden]{display:none!important}
+@media(min-width:965px) and (min-height:561px){
+  body{display:grid;min-height:100dvh;align-content:center}
+  main{width:min(98%,calc(100dvh * 1.45 + 84px));grid-template-columns:minmax(0,1fr) clamp(278px,24vw,316px);grid-template-areas:"header header" "pitch desk" "transport desk"}
+  #pitch{border-radius:12px 0 0 0}
+  .transport{border-radius:0 0 0 12px}
+  #desk{padding:clamp(16px,1.75vw,24px);gap:18px;border-radius:0 12px 12px 0}
+  .hud{flex-direction:column;align-items:stretch;gap:18px}
+  .step{height:78px;flex-direction:column}
+  .step b{width:36px;height:34px;font-size:19px}
+  .time-edit{padding-bottom:18px;border-bottom:1px solid var(--edge)}
+  #when{font-size:15px}
+  .rate button{width:38px;height:38px}
+  #call{display:flex;flex-direction:column;justify-content:center}
+  h1{font-size:clamp(20px,1.85vw,26px)}
+  p{font-size:15px;line-height:1.65;margin-top:12px}
+  #actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #actions button{min-height:49px}
+  #actions button:only-child,#actions button:nth-child(3):last-child{grid-column:1/-1}
+}
+@media(max-width:964px) and (min-height:561px){
+  body{display:grid;min-height:100dvh;align-content:center}
+  main{width:min(100%,max(560px,calc((100dvh - 348px) * 1.457)))}
+}
+@media(max-width:964px){
+  header{height:56px;gap:8px;padding:0 10px}
+  #call{min-height:73px}
+  .brand{font-size:23px}.scenario strong{font-size:15px;min-width:139px;gap:6px}
+  .icon{width:34px;height:35px}.tools,.scenario{gap:6px}
+  select{height:35px;padding:0 6px;font-size:13px}
+  #desk{padding:12px 14px;gap:11px}
+  .transport{gap:8px;padding:9px 13px}
+}
+@media(max-width:620px){
+  header{height:auto;flex-wrap:wrap;padding:8px 12px 7px;gap:6px}
+  .brand{font-size:22px}
+  .scenario{width:100%;order:3;justify-content:space-between}
+  .scenario .icon{height:29px;width:38px;background:transparent}
+  #pitch{aspect-ratio:1000/868}
+  .transport{gap:6px;padding:7px 9px}
+  #play{min-width:93px;height:38px;font-size:13px;gap:4px}
+  #zero{width:32px;height:36px}#speed{width:34px;height:36px;font-size:12px}
+  #time{font-size:12px}
+  #desk{gap:9px;padding:10px}
+  .hud{gap:9px}.turns{gap:4px}
+  .step{height:51px;flex-direction:column;gap:3px}
+  .step b{width:24px;height:23px;font-size:13px}
+  .step span{font-size:11.5px}
+  .time-edit{flex-direction:column;gap:2px}
+  #when{font-size:11.5px}
+  .rate{gap:2px}.rate output{min-width:43px;font-size:13px}
+  .rate button{width:31px;height:31px}.rate svg{width:16px;height:16px}
+  #call{min-height:65px}h1{font-size:17px}p{font-size:13px;line-height:1.45;margin-top:3px}
+  #actions{gap:5px}#actions button{font-size:13px;min-height:41px;padding:7px 3px;gap:4px}#actions svg{width:16px;height:16px}
+  .status button{font-size:12px}
+  #pitch{width:100%;max-height:max(68.6vw,calc(100dvh - 373px))}
+  #actions #retry svg,#actions #zeroEdit svg,#actions #newPlay svg,#actions #fresh svg{display:none}
+}
+@media(max-width:450px){#pitch{aspect-ratio:1000/989}}
+@media(max-width:365px){.brand{font-size:20px}.icon{width:31px;height:32px}.tools{gap:4px}.step span{font-size:11px}#actions svg{display:none}#desk{padding:8px;gap:7px}#pitch{aspect-ratio:1000/886}}
+@media(max-height:755px) and (max-width:620px) and (orientation:portrait){
+  header{padding:5px 10px;gap:3px}.scenario .icon{height:27px}
+  #pitch{max-height:max(68.6vw,calc(100dvh - 334px))}
+  #desk{gap:6px;padding:8px 10px}#call{min-height:62px}h1{font-size:16px}
+  .transport{padding:4px 8px}.scrub{height:38px}#actions button{min-height:37px}
+  .status button{padding:2px 0}
+}
+@media(max-height:560px) and (min-aspect-ratio:5/4),(max-width:964px) and (min-width:621px) and (min-aspect-ratio:5/4){
+  body{display:grid;min-height:100dvh;align-content:center}
+  main{--side:clamp(206px,31vw,272px);width:min(100%,calc((100dvh - 89px) * 1.45 + var(--side)));grid-template-areas:"header header" "pitch desk" "transport desk";grid-template-columns:minmax(0,1fr) var(--side)}
+  header{height:43px;padding:0 5px;flex-wrap:nowrap}
+  .brand{font-size:19px}.icon,select{height:30px;font-size:12px}
+  .scenario{order:0;width:auto;gap:2px}.scenario strong{font-size:13px;min-width:110px}
+  .scenario .icon{width:26px;background:transparent}
+  .tools{gap:4px}.icon{width:30px}
+  #pitch{aspect-ratio:1000/686}
+  .transport{padding:4px 5px;gap:5px}
+  #play{height:33px;font-size:12px;min-width:80px}#speed,#zero{height:31px}
+  #desk{padding:8px;gap:7px}.hud{flex-direction:column;gap:5px;align-items:stretch}
+  .step{height:34px;gap:3px;flex:1 1 auto;flex-direction:row}.step b{width:23px;height:23px;font-size:13px}.step span{font-size:11px}
+  .time-edit{flex-direction:row;justify-content:space-between}.rate button{height:27px;width:30px}.rate output,#when{font-size:12px}
+  #call{min-height:0}h1{font-size:15px}p{font-size:12px;line-height:1.4}
+  #actions{grid-template-columns:1fr 1fr;gap:4px}#actions button{padding:4px;font-size:12px;min-height:32px}
+  #actions button:only-child,#actions button:nth-child(3):last-child{grid-column:1/-1}
+  body[data-mode=result] #actions{grid-template-columns:1fr 1fr}
+  body[data-mode=result] #actions button:last-child{grid-column:1/-1}
+  #locked{font-size:11px}
+  #actions svg{width:15px;height:15px}.status button{font-size:11px;padding:2px 0}.scrub{height:31px}
+}
+#readClock{display:flex;align-items:center;gap:12px;padding:0 6px;white-space:nowrap;font-size:14px;color:var(--lime)}
+body:not([data-read=off]) :is(.rail,#timeline,#time){display:none}
+#readClock span{flex:1;height:6px;background:#394f55;border-radius:3px;overflow:hidden}
+#readClock i{display:block;height:100%;background:var(--lime);transform-origin:left}
+#readClock b{min-width:3.4em;text-align:right;font-variant-numeric:tabular-nums;color:var(--paper)}
+#readClock.urgent i{background:#ffac7f}
+body[data-read=paused] #readClock i{background:var(--soft)}
+body:not([data-read=off]) canvas{cursor:pointer}
+body:not([data-read=off]) #actions button[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+body:not([data-read=off]) #actions button[aria-pressed=false]{border-color:#a8d6ff;color:white;background:#155696}
+body:not([data-read=off]) #speed:disabled{opacity:1;color:var(--lime);font-size:12px}
+body:not([data-read=off]) .step:disabled{opacity:1}
+body:not([data-read=off]) #quick{color:#ffdaa0;border-color:#966537}
+@media(max-width:620px),(max-height:560px){
+  #readClock{font-size:12px;gap:7px;padding:0 2px}
+  body:not([data-read=off]) #speed:disabled{font-size:10px}
+  body:not([data-read=off]) #actions svg{display:none}
+}
+body[data-mode=result] #actions #newPlay:nth-child(4){grid-column:auto}
+#series[data-retry=playing] #attack,body[data-space=true] h1{color:var(--lime)}
+#series[data-retry=playing] i.current{border-color:var(--lime)}
+#fixture{color:var(--paper);background-color:transparent;cursor:pointer;font:inherit;min-width:0;padding:0 3px}
+#fixture option,#fixture optgroup{background:var(--ink);color:var(--paper)}
+#opposition{position:absolute;top:57px;left:10px;display:flex;align-items:center;gap:8px;color:var(--paper);background:#071929eb;border-radius:5px;padding:5px 9px;font-weight:800;font-size:14px;line-height:1.4;pointer-events:none;white-space:nowrap}
+#opposition b{font-size:.86em;color:#a6ebff}
+#rank{color:var(--lime);font-size:.86em}
+#opposition[data-state=offside] #rank{color:inherit}
+body[data-read] #actions button[data-risk=near]{background:#563c1c;color:#ffdf91;border-color:#ffbc5a}
+body[data-read] #actions #quick[data-risk=near]{background:#ffce68;border-color:#ffeaad;color:#222013}
+body[data-read] #actions #quick[data-risk=ahead]{color:#ffab99;border-color:#d87465}
+#opposition[data-state=step],#opposition[data-state=rush]{color:#ffdb88}
+#opposition[data-state=offside]{color:#fff2e7;background:#882e28f2}
+#opposition[data-state=offside] b{color:inherit}
+body[data-read] #actions button[data-ahead=true]{background:#662931;color:#fff5e8;border-color:#ffa27f}
+body[data-read] #actions button[data-ahead=true] svg{color:#ffb097}
+body[data-read] #actions button[data-ahead=true][aria-pressed=true]{box-shadow:inset 0 0 0 2px #ffca8e}
+@media(max-width:964px),(max-height:560px){
+  #opposition{font-size:12px;left:6px;gap:6px;top:47px;padding:4px 7px}
+  #sceneNo{font-size:14px}
+}
+@media(max-width:620px){
+  #fixture{height:28px}
+}
+@media(max-width:450px),(max-height:560px){
+  #opposition{top:45px;gap:5px;padding:3px 6px;font-size:11px}
+  #sceneNo{font-size:12px}
+  #fixture{height:27px;padding:0 1px}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand" aria-label="Off the Ball">
+      <svg viewBox="0 0 62 44" aria-hidden="true"><path fill="#deff62" d="M1 15h24l-5 6H0zm4 10h14l2 5H4zm6-20h23l-7 6H9z"/>
+        <circle cx="40" cy="22" r="19" fill="#f7f8ed"/>
+        <path fill="#101f2d" d="M33 19l8-6 8 6-3 10H36zm-8 4 3-10 4 7-3 9zm24-15 7 8-6-1-5-5zM35 35l8-1 5 4-11 1zm19-11 5-3-3 10-4 1z"/>
+      </svg>OFF THE <b>BALL</b>
+    </div>
+    <nav class="scenario" aria-label="경기 상황">
+      <button class="icon" id="prev" aria-label="이전 상황"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <strong><span id="sceneNo"></span><select id="fixture" aria-label="실전 경기 또는 기본 훈련 선택" title="다른 실전을 선택하면 새 대결을 시작합니다"></select></strong>
+      <button class="icon" id="next" aria-label="다음 상황"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+    </nav>
+    <div class="tools">
+      <select id="level" aria-label="수비 난이도" title="난이도를 바꾸면 새 대결을 시작합니다"></select>
+      <button class="icon" id="restart" aria-label="대결 처음부터" title="이 상대와 다시 시작 (R)">
+        <svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></svg>
+      </button>
+      <button class="icon" id="sound" aria-label="소리" aria-pressed="true" title="소리 켜기 / 끄기">
+        <svg viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9Z"/><path class="loud" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="quiet" d="m16 9 6 6m0-6-6 6"/></svg>
+      </button>
+    </div>
+  </header>
+  <div id="pitch">
+    <canvas id="field" tabindex="0" aria-label="축구장. 파란 선수를 끌거나, 선수를 고른 뒤 이동할 곳을 누르세요. 방향키와 Enter로도 이동할 수 있습니다."></canvas>
+    <div id="clock" aria-label="남은 공격 시간">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8.5"/><path d="M9 2h6m-3 0v3m6.5 2.5L21 5M12 8v6l3 2"/></svg>
+      <b id="remaining">10.0</b><span>초</span>
+    </div>
+    <div id="opposition" hidden><b id="sides"></b><span id="scheme"></span><span id="rank" hidden></span></div>
+    <div id="series" role="status">
+      <span id="attack"></span>
+      <div aria-hidden="true"><i></i><i></i><i></i></div>
+      <b id="goals"></b>
+    </div>
+    <nav id="chain" aria-label="패스 순서에서 수정할 순간 선택"></nav>
+  </div>
+  <section class="transport" aria-label="공격 재생">
+    <button id="play" title="재생 / 정지 (Space)"></button>
+    <button id="zero" aria-label="처음으로 되감기" title="동선을 유지한 채 처음으로 (Home)">
+      <svg viewBox="0 0 24 24"><path d="M4 5v14M19 5 8 12l11 7Z"/></svg>
+    </button>
+    <div class="scrub">
+      <div id="readClock" hidden aria-hidden="true">
+        <strong id="readLabel">패스 선택</strong><span><i id="readFill"></i></span><b id="readLeft"></b>
+      </div>
+      <div class="rail" aria-hidden="true"></div>
+      <input type="range" min="0" max="600" value="0" id="timeline" aria-label="공격 시간 되감기" step="1">
+    </div>
+    <output id="time" for="timeline">0.0초</output>
+    <button id="speed" title="재생 속도" aria-label="재생 속도 변경">1×</button>
+  </section>
+  <footer id="desk">
+    <div class="hud">
+      <nav class="turns" aria-label="동선을 수정할 선수">
+        <button class="step" id="wing" title="7번 동선 수정"><b>7</b><span></span></button>
+        <button class="step" id="ten" title="10번 동선 수정"><b>10</b><span></span></button>
+        <button class="step" id="nine" title="9번 동선 수정"><b>9</b><span></span></button>
+      </nav>
+      <div class="time-edit">
+        <span id="when"></span>
+        <div class="rate">
+          <button id="earlier" aria-label="0.5초 앞당기기" title="0.5초 앞당기기"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+          <output id="delay"></output>
+          <button id="later" aria-label="0.5초 늦추기" title="0.5초 늦추기"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div id="call" aria-live="polite" aria-atomic="true"><div id="tag"></div><h1 id="title"></h1><p id="hint"></p></div>
+    <div id="actions"></div>
+    <div class="status">
+      <span id="locked"></span>
+      <button id="undo" title="방금 수정 취소 (Ctrl + Z)">수정 취소</button>
+      <button id="loft" aria-pressed="false">띄우기</button>
+      <button id="burst" hidden title="10번과 9번을 함께 전진시킵니다"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 10 5M4 7l6-2 2 6M13 19l6-14m-6 2 6-2 2 6"/></svg>동시 침투</button>
+      <button id="recall" hidden>기본 동선</button>
+      <button id="back" title="직전 플레이로 돌아가기">한 수 전</button>
+    </div>
+  </footer>
+</main>
+<script id="football">
+'use strict';
+const FPS=60, LINE=144, LEFT=361, RIGHT=639, LIMIT=FPS*10;
+const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+const mix=(a,b,t)=>a+(b-a)*t;
+const distance=(a,b)=>Math.hypot(b.x-a.x,b.y-a.y);
+const point=(x,y)=>({x,y});
+const squadKeys=['wing','nine','ten'];
+const nums={wing:7,nine:9,ten:10,four:4,five:5,six:6,two:2,keeper:1};
+const RUN_SPEED=107, DRIBBLE_SPEED=55;
+const goal=point(500,LINE), backs=['four','five'];
+const shapes=[
+  {name:'원투패스',four:[595,294],five:[310,337],keeper:475,depth:0,press:0},
+  {name:'내려선 수비',four:[554,236],five:[404,284],keeper:538,depth:58,press:-55},
+  {name:'패스 길목',four:[666,316],five:[345,410],keeper:464,depth:15,press:46},
+  {name:'전방 압박',four:[462,375],five:[258,449],keeper:516,depth:-22,press:92},
+  {name:'역습',wing:[276,600],ten:[446,552],nine:[735,452],
+    four:[648,316],five:[309,361],keeper:466,depth:0,press:16},
+  {name:'측면 돌파',wing:[98,465],ten:[397,455],nine:[704,416],
+    four:[555,248],five:[310,293],keeper:441,depth:41,press:-30},
+  {name:'중앙 혼전',wing:[484,615],ten:[387,483],nine:[582,512],
+    four:[618,307],five:[355,316],keeper:514,depth:8,press:34},
+  {name:'수적 열세',wing:[175,580],ten:[419,540],nine:[719,529],
+    four:[681,321],five:[308,360],six:[468,263],two:[352,596],keeper:515,depth:15,press:55}
+];
+const levels=[
+  {name:'연습',think:20,speed:64,step:10,glove:148,react:21},
+  {name:'보통',think:13,speed:78,step:7,glove:193,react:14},
+  {name:'도전',think:8,speed:89,step:5,glove:204,react:11}
+];
+// Only the normal live fixtures ramp up. The three attacks and all
+// their replays share one opponent, including a second chance.
+function matchLevel(plan){
+  if(!plan.tactic||plan.level!==1)return levels[plan.level];
+  const rank=Math.min(plan.opponent,3);
+  return {rank:rank+1,think:18-rank,speed:69+2*rank,step:rank<2?9:8,
+    glove:183+2*rank,react:18-rank};
+}
+const fullBackLine=[...backs,'six','two'];
+const defenders=v=>v.six?fullBackLine:backs;
+const assigned=(v,back)=>back==='four'?v.mark:back==='five'?v.cover:v[back+'Mark'];
+const tactics=['zone','man','trap','press'];
+// The keeper counts as an opponent even when he is in front of a defender.
+// This half-pitch game judges the intended receiver at the instant of the kick.
+function offsideLine(v){
+  const ys=[v.keeper.y,...defenders(v).map(k=>v[k].y)].sort((a,b)=>a-b);
+  return Math.min(v.ball.y,ys[1]);
+}
+const beyondLine=(v,k)=>v[k].y<offsideLine(v)-.001;
+// Measure how quickly the visible gap is closing. Looking ahead in
+// the recorded animation would reveal a future change of direction.
+function offsideRisk(frames,f,k){
+  const v=frames[f];
+  if(!v.tactic||v.flying||k===v.owner||!squadKeys.includes(k))return '';
+  if(beyondLine(v,k))return 'ahead';
+  const gap=v[k].y-offsideLine(v),span=Math.min(6,f-v.start);
+  if(!span||gap>64)return '';
+  const prev=frames[f-span];
+  const closing=(prev[k].y-offsideLine(prev)-gap)/span;
+  return closing>.1&&gap<=closing*FPS*.4?'near':'';
+}
+// Each opponent has a repeatable kickoff. A restart, review or redirected
+// pass never draws new coordinates. Some matches start on the other flank.
+function starts(plan){
+  const {scene,opponent,flip}=plan,s=shapes[scene];
+  const p={wing:point(144,600),ten:point(434,624),nine:point(744,586),
+    four:point(...s.four),five:point(...s.five),keeper:point(s.keeper,174)};
+  if(!s.wing)return p;
+  let seed=(opponent*7919+scene*13597)>>>0;
+  function shift(range){
+    if(!opponent)return 0;
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    return Math.round((seed/2147483648-1)*range);
+  }
+  for(const k of [...squadKeys,...defenders(s)]){
+    const [x,y]=s[k];
+    const a=clamp(x+shift(k==='wing'?49:62),65,935);
+    p[k]=point(flip?1000-a:a,clamp(y+shift(32),200,640));
+  }
+  if(p.two&&distance(p.two,p.ten)<85)p.two.x=mix(p.wing.x,p.ten.x,.5);
+  if(flip)[p.four,p.five]=[p.five,p.four];
+  p.keeper.x=(flip?1000-s.keeper:s.keeper)+shift(20);
+  return p;
+}
+// Scouting uses completed touches and shots only. A queued pass is private.
+function learn(watch,result){
+  if(result.end==='choice')return watch;
+  const events=result.events;
+  if(watch&&result.end==='cut'){
+    const {ball}=result.frames.at(-1);
+    const runner=result.frames.at(-1)[watch.who];
+    if(distance(ball,watch)<110&&distance(ball,runner)<88)return {...watch,repeat:true};
+  }
+  const touch=events.findLast(e=>e.kind==='touch');
+  const arrival=touch||events.find(e=>e.kind==='shot')||events.findLast(e=>e.kind==='carry');
+  if(!arrival)return watch;
+  const {x,y,who}=arrival;
+  const high=!!touch&&events.some(e=>e.index===touch.index&&e.kind==='loft');
+  const repeat=watch?.who===who&&distance(watch,arrival)<175;
+  const next={who,x,y,high,repeat,returning:!!touch&&who==='wing'};
+  if(watch&&watch.who!==who){
+    // Split the two assignments by side. Neither defender can mark both runs.
+    const right=x>watch.x;
+    next.back=right?'four':'five';
+    next.other={...watch,back:right?'five':'four',other:null};
+  }else next.back=(x<356||who==='wing'&&x<540)?'five':'four';
+  return next;
+}
+const assignments=watch=>watch?.other?[watch,watch.other]:watch?[watch]:[];
+function attentionRadius(watch){
+  return (watch.high?165:146)+(watch.repeat?45:0);
+}
+const pairs=[
+  {four:'chase',five:'press'},
+  {four:'switch',five:'read'},
+  {four:'read',five:'chase'},
+  {four:'press',five:'switch'}
+];
+function makePlan(scene=0,level=1,watch=null,opponent=0){
+  const pair=pairs[(scene+opponent)%pairs.length];
+  const tactic=shapes[scene].wing?tactics[(scene+opponent)%tactics.length]:null;
+  const flip=!!tactic&&opponent%4>1;
+  return {scene,level,watch,pair,opponent,tactic,flip,plays:[]};
+}
+function makePlay(v){
+  const who=v.owner;
+  const runs={};
+  for(const k of squadKeys){
+    const p=v[k], carrier=k===who;
+    const home={wing:218,ten:460,nine:704}[k],lane=v.flip?1000-home:home;
+    const x=carrier?mix(p.x,500,.26):mix(lane,500,p.y<405 ? .31 : .08);
+    const y=Math.max(carrier?210:232,p.y-(carrier?125:v.tactic?76:102));
+    runs[k]={delay:0,route:[{f:0,x:Math.round(x),y:Math.round(y),auto:true}]};
+  }
+  const tight=v.tactic&&v.index>0&&defenders(v).some(k=>distance(v[k],v[who])<106);
+  const seconds=v.index===0?2:tight ? .5 : v[who].y<340?1:1.5;
+  return {who,runs,flip:v.flip,live:!!v.tactic,to:who==='wing'?'ten':who==='ten'?'nine':'wing',
+    hold:seconds*FPS,high:false};
+}
+// Keep hand-drawn runs absolute. Untouched support runs start from the new reception.
+function resolvePlay(v,order){
+  const next=makePlay(v);
+  for(const k of squadKeys){
+    const {delay,route}=order.runs[k];
+    if(route[0].auto){
+      next.runs[k].delay=delay;
+      next.runs[k].route.push(...route.slice(1));
+    }else next.runs[k]=order.runs[k];
+  }
+  return {...order,runs:next.runs};
+}
+// Commands are local to one possession. A new receiver needs a fresh decision.
+function record(plan,index,play){
+  const plays=plan.plays.slice(0,index);
+  plays.push(play);
+  if(plan.plays[index]?.to===play.to)plays.push(...plan.plays.slice(index+1));
+  return {...plan,plays};
+}
+function command(play,k,elapsed,target){
+  const track=play.runs[k], f=Math.max(0,elapsed-track.delay);
+  const route=track.route.filter(order=>order.f<f);
+  route.push({f,x:target.x,y:target.y});
+  return {...play,runs:{...play.runs,[k]:{...track,route}}};
+}
+function breakTogether(play){
+  const central=command(play,'ten',0,point(play.flip?570:430,play.live?278:310));
+  const both=command(central,'nine',0,point(play.flip?210:790,play.live?283:330));
+  for(const k of ['ten','nine'])both.runs[k].route[0].burst=true;
+  return both;
+}
+// Only the two team runs and untouched support runs may bend. Work from
+// visible positions a few frames ago, without reading the intended pass.
+function findOpening(frames,f,start,play){
+  const v=frames[f-8],base=frames[start];
+  const [left,right]=v.four.x<v.five.x?['four','five']:['five','four'];
+  const width=v[right].x-v[left].x;
+  const spots=[];
+  if(width>320&&width>Math.abs(base[right].x-base[left].x)+80){
+    spots.push(point(mix((v[left].x+v[right].x)/2,500,.4),clamp(Math.min(v[left].y,v[right].y)-28,235,342)));
+  }
+  for(const k of backs){
+    const side=k===left?-1:1;
+    if((base[k].x-v[k].x)*side>58){
+      spots.push(point(clamp(v[k].x+side*200,172,828),clamp(v[k].y-12,277,359)));
+    }
+  }
+  let best=null,score=Infinity;
+  for(const k of squadKeys){
+    if(k===play.who)continue;
+    const track=play.runs[k],local=f-start-1-track.delay;
+    const intent=track.route.findLast(a=>a.f<=local);
+    if(local<30||!(intent.auto||intent.burst))continue;
+    const partner=squadKeys.find(t=>t!==k&&t!==play.who);
+    const deep=base[partner].y-v[partner].y>116;
+    const reach=intent.auto&&deep?274:158;
+    for(const spot of spots){
+      const lateral=Math.abs(v[k].x-spot.x),bend=distance(intent,spot);
+      if(lateral>162||v[k].y-spot.y<100||Math.abs(intent.x-spot.x)>173)continue;
+      if(bend>reach||bend<42||backs.some(back=>distance(v[back],spot)<126))continue;
+      const cost=distance(v[k],spot)+lateral*.3;
+      if(cost<score){
+        score=cost;best={f,who:k,at:spot,offset:local};
+      }
+    }
+  }
+  return best;
+}
+function followOpening(play,opening){
+  const {who,at,offset}=opening,track=play.runs[who];
+  const route=[track.route[0],{...at,f:offset},...track.route.slice(1)];
+  return {...play,runs:{...play.runs,[who]:{...track,route}}};
+}
+function move(a,b,speed){
+  const d=distance(a,b);
+  if(d<=speed/FPS)return point(b.x,b.y);
+  return point(a.x+(b.x-a.x)*speed/FPS/d,a.y+(b.y-a.y)*speed/FPS/d);
+}
+function runner(p,play,k,frame){
+  const track=play.runs[k],local=frame-track.delay;
+  for(let i=track.route.length-1;i>=0;i--){
+    const order=track.route[i];
+    if(order.f<=local)return move(p,order,k===play.who&&frame<play.hold?DRIBBLE_SPEED:RUN_SPEED);
+  }
+  return p;
+}
+function roll(from,play,key,frames){
+  let p=from;
+  for(let i=0;i<frames;i++)p=runner(p,play,key,i);
+  return p;
+}
+const foot=p=>point(p.x+clamp((500-p.x)*.061,-10,10),p.y-9);
+function passSpeed(play,d){
+  if(!play.live)return play.high?213:232;
+  return play.high?203:298-clamp((d-145)*.19,0,61);
+}
+// Lead the receiver using only the run planned for this pass.
+function receiveAt(from,receiver,play){
+  let p=receiver;
+  const track=play.runs[play.to];
+  // A later edit may make the receiver miss. It cannot redirect a pass in flight.
+  const intent=track.route.findLast(step=>step.f===0||step.f+track.delay<play.hold);
+  for(let f=0;f<3*FPS;f++){
+    const d=distance(from,p);
+    if(d<=passSpeed(play,d)*f/FPS)return p;
+    if(play.hold+f>=track.delay)p=move(p,intent,RUN_SPEED);
+  }
+  return p;
+}
+function serve(from,to,f,kind,who,speed){
+  const d=Math.max(1,distance(from,to));
+  return {origin:point(from.x,from.y),f,who,kind,dx:(to.x-from.x)/d,dy:(to.y-from.y)/d,d,speed};
+}
+function flightAt(k,frame){
+  const travel=(frame-k.f)*k.speed/FPS;
+  const fraction=clamp(travel/k.d,0,1);
+  const arc=k.kind==='loft'?86:k.kind==='shot'?13:3;
+  const z=arc*4*fraction*(1-fraction)+(k.kind==='shot'?fraction*8:0);
+  return {x:k.origin.x+k.dx*travel,y:k.origin.y+k.dy*travel,z};
+}
+function forecast(then,now,key,lead){
+  return point(now[key].x+(now[key].x-then[key].x)*lead,now[key].y+(now[key].y-then[key].y)*lead);
+}
+// Find space between the visible defenders. Distance and pressure reduce shot power.
+function shotAt(from,p){
+  let best=-Infinity,target;
+  const pressure=Math.min(...defenders(p).map(k=>distance(p[k],from)));
+  for(let x=LEFT+19;x<=RIGHT-19;x+=8){
+    const aim=point(x,LINE);
+    const dx=x-from.x,dy=LINE-from.y,d2=dx*dx+dy*dy;
+    let quality=-Math.abs(x-500)*.06;
+    for(const k of [...defenders(p),'keeper']){
+      const a=p[k];
+      const t=clamp(((a.x-from.x)*dx+(a.y-from.y)*dy)/d2,0,1);
+      const gap=distance(a,point(from.x+dx*t,from.y+dy*t));
+      quality+=k==='keeper'?Math.min(116,gap):Math.min(48,gap)*2;
+    }
+    if(quality>best){best=quality;target=aim}
+  }
+  const speed=322+clamp(pressure-20,0,90)*1.26-clamp(distance(from,goal)-235,0,150)*0.75;
+  return {target,speed};
+}
+// Opponents keep their habits for all three attacks, including a replay.
+// Their decisions use the same delayed observations as their teammates.
+function organise(jobs,old,pair,v,prior,lead,alerts){
+  const owner=v.owner,carrier=lead(owner);
+  for(const k of backs){
+    const job=jobs[k];
+    if(pair[k]==='chase'&&job.task==='mark'){
+      const last=old[k]?.who;
+      if(v.flying&&v.ball.z<20&&last&&last!==owner&&distance(v[k],v[last])<88)job.who=last;
+      const run=lead(job.who);
+      job.to=point(mix(run.x,500,.15),clamp(run.y-38,191,375));
+    }
+    if(pair[k]==='press'&&job.task==='screen'){
+      job.to=point(mix(carrier.x,500,.14),Math.min(430,carrier.y-57));
+      if(carrier.y<535)job.task='press';
+    }
+    if(pair[k]==='read'){
+      const known=alerts.find(a=>a.back===k&&a.who!==owner&&distance(lead(a.who),a)<215);
+      if(known&&distance(v[k],carrier)>100){
+        jobs[k]={task:'lane',who:known.who,to:point(mix(known.x,v.ball.x,.1),mix(known.y,v.ball.y,.12))};
+      }else if(job.task==='mark'){
+        job.to.x=mix(job.to.x,500,.15);
+      }
+    }
+  }
+  // Nearby defenders can leave a decoy after seeing the actual reception.
+  if(v.index>0&&!v.flying){
+    for(const k of backs){
+      const other=k==='four'?'five':'four';
+      if(jobs[k].task!=='shadow'||!['press','switch'].includes(pair[k]))continue;
+      if(distance(v[k],carrier)>110||distance(v[other],carrier)<distance(v[k],carrier)+40)continue;
+      jobs[k]={task:'press',who:owner,to:point(carrier.x,carrier.y-10)};
+      break;
+    }
+  }
+  // Do not let a late hand-off leave a known run free on the far side.
+  if(alerts.length===2){
+    for(const a of alerts){
+      if(a.who===owner)continue;
+      const target=lead(a.who);
+      if(distance(target,a)>attentionRadius(a)+65)continue;
+      const partner=a.back==='four'?'five':'four';
+      if(jobs[partner].who===owner||jobs[partner].who===a.who||jobs[a.back].who===a.who)continue;
+      jobs[a.back]={who:a.who,task:'shadow',to:point(mix(target.x,500,.08),clamp(target.y-30,198,375))};
+    }
+  }
+  if(pair.four!=='switch'&&pair.five!=='switch')return;
+  // When the runs cross, stay on the same side and hand the runners over.
+  // Keep the call until possession changes, or the carrier breaks through.
+  const [a,b]=squadKeys.filter(k=>k!==owner);
+  const dx=v[a].x-v[b].x, before=prior[a].x-prior[b].x;
+  const closing=Math.abs(dx)<166&&Math.abs(before)-Math.abs(dx)>10;
+  if(v.flying||backs.some(k=>distance(v[k],carrier)<100))return;
+  if(old.exchange!==v.index&&(!closing||Math.abs(v[a].y-v[b].y)>120))return;
+  jobs.exchange=v.index;
+  const left=v.four.x<v.five.x?'four':'five';
+  const [nearLeft,nearRight]=dx<0?[a,b]:[b,a];
+  for(const k of backs){
+    const who=k===left?nearLeft:nearRight,run=lead(who);
+    jobs[k]={task:'exchange',who,to:point(run.x+(k===left?-24:24),clamp(run.y-38,188,405))};
+  }
+}
+// Follow the first run before stepping across the other lane. A real
+// interception of the ball in flight can still supersede this assignment.
+function recover(jobs,old,pair,v,base,lead,alerts){
+  if(jobs.exchange!==undefined)return;
+  if(old.turn?.index===v.index){
+    jobs.turn=old.turn;
+  }else{
+    if(v.flying)return;
+    for(const k of backs){
+      const job=jobs[k],style=pair[k];
+      if(style==='chase'||!['mark','shadow','lane'].includes(job.task))continue;
+      const marked=job.who,free=squadKeys.find(x=>x!==marked&&x!==v.owner);
+      const run=lead(marked),other=lead(free);
+      const partner=k==='four'?'five':'four';
+      if(jobs[partner].who===free||old[k]?.who!==marked)continue;
+      const cutsIn=Math.abs(other.x-500)<Math.abs(v[free].x-500)-3;
+      if(cutsIn&&Math.abs(run.x-500)<128&&Math.abs(other.x-500)>150&&other.y<453&&
+        Math.abs(v[k].x-base[k].x)>74&&Math.abs(other.x-v[k].x)>155){
+        jobs.turn={index:v.index,back:k,who:free,lane:'outside'};
+        break;
+      }
+      if(Math.abs(run.x-500)<148||Math.abs(other.x-500)>145||run.y>520)continue;
+      const remembered=alerts.find(a=>a.who===marked&&a.back===k);
+      const stretched=remembered&&!remembered.high&&Math.abs(run.x-v[k].x)>176;
+      const bluff=style==='read'&&!remembered;
+      if(!stretched&&!bluff)continue;
+      if(other.y>535||base[free].y-other.y<91||base[marked].y-run.y<70)continue;
+      if(!stretched&&base[free].y-other.y<144){
+        jobs[k].to=point(run.x,clamp(run.y-40,218,372));
+        continue;
+      }
+      if(Math.abs(v[k].x-other.x)<(stretched?32:115))continue;
+      jobs.turn={index:v.index,back:k,who:free,lane:stretched?'short':'deep'};
+      break;
+    }
+  }
+  if(jobs.turn){
+    const {back,who,lane}=jobs.turn,run=lead(who);
+    let x=mix(run.x,v.ball.x,.12),y=clamp(run.y-60,218,310);
+    if(lane==='short')y=clamp(run.y-15,185,425);
+    if(lane==='outside'){
+      x=mix(run.x,v.ball.x,.21);
+      y=clamp(run.y+36,246,414);
+    }
+    jobs[back]={who,task:'recover',to:point(x,y)};
+    const partner=back==='four'?'five':'four';
+    const threat=alerts.find(a=>a.back===back&&a.who!==who&&a.who!==v.owner);
+    // If the defender leaves a known scorer, a nearby partner can cover
+    // the abandoned lane. Pressing the ball still takes priority.
+    if(threat&&pair[partner]==='switch'&&jobs[partner].task==='screen'&&distance(v[partner],lead(threat.who))<226){
+      const runner=lead(threat.who);
+      jobs[partner]={task:'lane',who:threat.who,to:point(mix(runner.x,v.ball.x,.21),clamp(runner.y-14,215,392))};
+    }
+  }
+}
+// Team instructions are applied to delayed observations, before any
+// interception is calculated. One formation lasts for all three attacks.
+function defendShape(jobs,old,v,base,lead,alerts){
+  const carrier=lead(v.owner),runners=squadKeys.filter(k=>k!==v.owner);
+  const leftFirst=(a,b)=>base[a].x-base[b].x;
+  const [left,right]=runners.sort(leftFirst);
+  if(v.six){
+    const threat=runners.reduce((a,b)=>distance(v[a],goal)<distance(v[b],goal)?a:b);
+    const slot=lead(threat);
+    jobs.six={who:threat,task:'cover',to:point(clamp(mix(slot.x,carrier.x,.26),347,653),clamp(slot.y-50,215,322))};
+    jobs.two={who:v.owner,task:'press',to:point(carrier.x,carrier.y-15)};
+  }
+  if(v.tactic==='man'||v.tactic==='zone'){
+    for(const k of backs){
+      const key=k==='five'?left:right;
+      const danger=distance(v[k],carrier);
+      const memory=alerts.find(a=>a.back===k);
+      if(danger<89||(v.index>0&&danger<127&&distance(v[k],v[key])>92)||
+         (memory?.who===v.owner&&v.index===0&&danger<271)){
+        jobs[k]={who:v.owner,task:'press',to:point(carrier.x,carrier.y-12)};
+      }else if(v.tactic==='man'){
+        const p=lead(key);
+        const tight=memory?.who===key&&distance(p,memory)<attentionRadius(memory)+75;
+        jobs[k]={who:key,task:tight?'shadow':'man',to:point(mix(p.x,500,.08),clamp(p.y-(tight?30:75),185,386))};
+      }else{
+        const center=k==='five'?375:625;
+        const target=x=>Math.abs(v[x].x-center)+Math.max(0,v[x].y-315)*.58;
+        const who=target(left)<target(right)?left:right;
+        const p=lead(who),lane=mix(center,p.x,.31);
+        const x=clamp(mix(lane,carrier.x,.18),center-104,center+104);
+        jobs[k]={who,task:'zone',to:point(x,clamp(p.y-61,214,318))};
+      }
+    }
+  }else if(v.tactic==='press'){
+    if(!v.six&&jobs[jobs.press].task==='screen'){
+      jobs[jobs.press]={who:v.owner,task:'press',to:point(carrier.x,carrier.y-17)};
+    }
+  }else if(v.tactic==='trap'&&!v.flying){
+    // The back line steps out only when it sees a runner committing.
+    const near=runners.some(k=>base[k].y-v[k].y>27&&v[k].y-offsideLine(v)<132);
+    if(old.step===v.index||near&&carrier.y>offsideLine(v)+82){
+      jobs.step=v.index;
+      const y=Math.min(carrier.y-49,424,Math.max(base.four.y,base.five.y)+65);
+      for(const k of defenders(v)){
+        const who=v[k].x<500?left:right;
+        jobs[k]={who,task:'step',to:point(mix(base[k].x,lead(who).x,.24),y)};
+      }
+    }
+  }
+  // A familiar run can pull a player to the edge of his zone.
+  for(const a of alerts){
+    const job=jobs[a.back];
+    if(job.task!=='zone'||a.who===v.owner||distance(lead(a.who),a)>attentionRadius(a))continue;
+    job.who=a.who;job.to=point(mix(job.to.x,a.x,.38),mix(job.to.y,a.y,.43));
+  }
+}
+// The defence only sees earlier frames, including the motion of the ball.
+function readAttack(frames,f,level,shape,old,alerts,pair){
+  const seen=Math.max(0,f-level.think), v=frames[seen], prior=frames[Math.max(0,seen-9)];
+  const ball=v.ball, owner=v.owner;
+  const lead=k=>forecast(prior,v,k,1.2);
+  const carrier=lead(owner);
+  const cost=k=>distance(v[k],carrier)-(old.press===k?74:0);
+  const alerted=alerts.find(a=>owner===a.who);
+  // Only commit when a runner is seen approaching the familiar lane.
+  // Two convincing runs can pull both defenders off the ball.
+  // A deep block stays compact longer. An aggressive line closes the passer
+  // earlier once the partner recognises a run.
+  const stepOut=1-shape.depth/105;
+  const threats=alerts.filter(a=>a.who!==owner&&(carrier.y>300||v.flying)&&
+    distance(lead(a.who),a)<attentionRadius(a)*stepOut);
+  const shadow=threats[0];
+  const nearest=cost('five')<=cost('four')?'five':'four';
+  const press=alerted?alerted.back:shadow?(shadow.back==='four'?'five':'four'):nearest;
+  const guard=press==='four'?'five':'four';
+  const danger=k=>{
+    const p=lead(k);
+    return distance(goal,p)*.61+distance(v[guard],p)*.45+distance(ball,p)*.14-(k===old[guard]?.who?47:0);
+  };
+  const mark=shadow?shadow.who:squadKeys.filter(k=>k!==owner).sort((a,b)=>danger(a)-danger(b))[0];
+  const runner=lead(mark);
+  const jobs={press};
+  const tight=distance(v[press],carrier)<95;
+  const jump=carrier.y<449+shape.press*(shadow ? 1.25 : 1)||tight;
+  const offset=tight?14:44;
+  const close=point(mix(carrier.x,500,tight ? .035 : .11),carrier.y-offset);
+  const screen=point(mix(carrier.x,runner.x,.38),Math.min(367+shape.press*.67,carrier.y-86));
+  jobs[press]={who:owner,task:jump?'press':'screen',to:jump?close:screen};
+  const depth=clamp(runner.y-41,192,352-shape.depth);
+  jobs[guard]={who:mark,task:'mark',to:point(mix(runner.x,500,.3+shape.depth/230),depth)};
+  for(const a of threats){
+    const run=lead(a.who);
+    const weight=clamp((610-run.y)/220,.2,a.repeat?1:.93);
+    const x=mix(mix(a.x,500,.12),mix(run.x,500,.055),weight);
+    const y=mix(clamp(a.y-24,205,419),run.y-19,weight);
+    jobs[a.back]={who:a.who,task:'shadow',to:point(x,y)};
+  }
+  if(alerted){
+    const wait=alerted.returning&&v.index===0&&carrier.y>alerted.y+86;
+    const to=wait?point(mix(carrier.x,alerted.x,.63),alerted.y+32):
+      point(mix(carrier.x,500,.035),carrier.y-13);
+    jobs[press]={who:owner,task:wait?'wait':'press',to};
+  }
+  organise(jobs,old,pair,v,prior,lead,alerts);
+  if(v.tactic)defendShape(jobs,old,v,frames[v.start],lead,alerts);
+  if(!v.tactic||v.tactic==='press')recover(jobs,old,pair,v,frames[v.start],lead,alerts);
+  if(v.flying && !v.shot && prior.flying && v.release===prior.release){
+    const vx=(ball.x-prior.ball.x)/9,vy=(ball.y-prior.ball.y)/9;
+    const before=frames[Math.max(0,seen-18)].ball;
+    const vz=(ball.z-prior.ball.z)/9, gravity=(2*prior.ball.z-ball.z-before.z)/81;
+    // Commit one defender to a reachable intercept. The other holds the runner.
+    for(let dt=level.think;dt<level.think+39;dt+=2){
+      if(ball.z>8 && (vz>=0||ball.z+vz*dt-gravity*dt*(dt+9)/2>28))continue;
+      const at=point(ball.x+vx*dt,ball.y+vy*dt);
+      if(at.y<LINE+9||at.y>660)break;
+      const k=defenders(v).reduce((a,b)=>distance(v[a],at)<distance(v[b],at)?a:b);
+      if(distance(v[k],at)<(dt-level.think)*level.speed/FPS+19){
+        jobs[k]={task:'cut',who:null,to:at};break;
+      }
+    }
+  }
+  return jobs;
+}
+// Use the arc of the visible ball, never the receiver or the aiming point.
+// Fit the fall from three samples four frames apart. Leave the line only
+// for a reachable, descending ball inside the penalty area.
+function sweep(frames,t,keeper,level){
+  const v=frames[t];
+  if(!v.tactic||!v.flying||v.shot||t-v.release<8||v.ball.z<6)return null;
+  const b=v.ball,a=frames[t-4].ball,earlier=frames[t-8].ball;
+  const dx=(b.x-a.x)/4,dy=(b.y-a.y)/4,dz=(b.z-a.z)/4;
+  const fall=(2*a.z-b.z-earlier.z)/32;
+  if(fall<=0||dy>=0)return null;
+  for(let dt=level.react;dt<170;dt+=2){
+    const height=b.z+dz*dt-fall*dt*(dt+4);
+    if(height<0)break;
+    if(height>47||dz>2*fall*(dt+2))continue;
+    const to=point(b.x+dx*dt,b.y+dy*dt);
+    if(to.y<LINE||to.y>350||to.x<284||to.x>716||distance(keeper,to)>194)continue;
+    if(distance(keeper,to)<(dt-level.react)*level.glove*.72/FPS+27)return to;
+  }
+  return null;
+}
+function defend(frames,f,p,level,shape,jobs,alerts,pair){
+  const rush=jobs.rush;
+  const v=frames[Math.max(0,f-level.think)];
+  if(v.shot){
+    const b=frames[Math.max(0,f-level.think-1)].ball;
+    const reach=y=>v.ball.x+(v.ball.x-b.x)*(y-v.ball.y)/Math.min(-.1,v.ball.y-b.y);
+    for(const k of defenders(v))jobs[k]={who:null,task:'block',to:point(clamp(reach(p[k].y),40,960),p[k].y)};
+  }else if((f-1)%level.step===0)jobs=readAttack(frames,f,level,shape,jobs,alerts,pair);
+  for(const k of defenders(v))p[k]=move(p[k],jobs[k].to,level.speed);
+  const seen=frames[Math.max(0,f-level.react)];
+  let aim=point(clamp(500+(seen.ball.x-500)*.29,417,583),clamp(181+(340-seen.ball.y)*.14,168,209));
+  jobs.rush=null;
+  if(seen.tactic&&seen.flying&&!seen.shot){
+    const at=rush?.release===seen.release?rush.to:sweep(frames,f-level.react,p.keeper,level);
+    if(at){jobs.rush={release:seen.release,to:at};aim=at}
+  }
+  if(seen.shot){
+    const a=seen.ball,b=frames[f-level.react-1].ball;
+    const x=a.x+(a.x-b.x)*(p.keeper.y-a.y)/Math.min(-.1,a.y-b.y);
+    aim=point(clamp(x,LEFT+3,RIGHT-3),p.keeper.y);
+  }
+  p.keeper=move(p.keeper,aim,seen.shot?level.glove:jobs.rush?level.glove*.72:level.speed*.98);
+  return jobs;
+}
+// Credit a decoy only after the ball is controlled in newly opened
+// space. The marker has to follow a moving teammate away from that spot.
+function openedSpace(base,v,ball,receiver){
+  if(!v.tactic)return;
+  const defendersNow=defenders(v);
+  const gap=at=>Math.min(...defendersNow.map(k=>distance(at[k],ball)));
+  const room=gap(v);
+  if(room<87||room-gap(base)<32)return;
+  const back=defendersNow.reduce((a,b)=>distance(base[a],ball)<distance(base[b],ball)?a:b);
+  const runner=assigned(v,back);
+  if(!runner||runner===receiver||runner===v.owner||distance(base[back],ball)>285)return;
+  if(!['man','zone','shadow','mark','lane','cover','exchange'].includes(v[back+'Task']))return;
+  if(distance(base[runner],v[runner])<52||distance(base[back],v[back])<43)return;
+  const close=distance(v[back],v[runner]);
+  if(close<=177&&distance(base[back],v[runner])-close>=24)return {runner,back};
+}
+function simulate(plan){
+  const level=matchLevel(plan),shape=shapes[plan.scene];
+  const frames=[],events=[],startsAt=[0],p=starts(plan);
+  const alerts=assignments(plan.watch);
+  for(const watch of alerts){
+    const k=watch.back;
+    const at=point(mix(watch.x,500,.17),clamp(watch.y-32,220,415));
+    p[k]=move(p[k],at,FPS*(watch.repeat?120:82));
+  }
+  let owner='wing',ball={...foot(p.wing),z:0},kick=null,start=0,index=0;
+  let jobs={press:'five',four:{who:'nine',task:'mark'},five:{who:'wing',task:'screen'}};
+  for(const watch of alerts)jobs[watch.back]={who:watch.who,task:'shadow'};
+  let play=plan.plays[0],dummy=false,opening=null;
+  const exit=(end,by=0)=>({end,by,owner,frames,events,startsAt});
+  const event=(f,kind,who,to)=>events.push({f,kind,who,to,index,x:ball.x,y:ball.y});
+  function snapshot(){
+    frames.push({...p,ball,owner,index,start,opening,tactic:plan.tactic,flip:plan.flip,
+      rush:!!jobs.rush,flying:!!kick,shot:kick?.kind==='shot',
+      release:kick?.f,mark:jobs.four.who,cover:jobs.five.who,
+      fourTask:jobs.four.task,fiveTask:jobs.five.task,
+      sixTask:jobs.six?.task,twoTask:jobs.two?.task,
+      sixMark:jobs.six?.who,twoMark:jobs.two?.who});
+  }
+  function gain(f,who){
+    const pull=openedSpace(frames[start],frames[f-1],ball,who);
+    if(pull)events.at(-1).pull=pull;
+    owner=who;
+    opening=null;
+    kick=null;
+    if(f>=LIMIT)return;
+    start=f;
+    index++;
+    startsAt.push(f);
+    play=plan.plays[index];
+    if(play)play=resolvePlay({...p,owner,index,flip:plan.flip,tactic:plan.tactic},play);
+  }
+  snapshot();
+  if(!play)return exit('choice');
+  for(let f=1;f<=LIMIT+FPS*3;f++){
+    if(!kick&&!opening&&f-start>=42&&(f-start)%6===0){
+      opening=findOpening(frames,f,start,play);
+      if(opening)play=followOpening(play,opening);
+    }
+    for(const k of squadKeys)p[k]=runner(p[k],play,k,f-start-1);
+    if(kick)ball=flightAt(kick,f);
+    else {
+      const next=foot(p[owner]);
+      const carried=move(ball,next,220);
+      ball={...carried,z:0};
+    }
+    jobs=defend(frames,f,p,level,shape,jobs,alerts,plan.pair);
+    const shot=kick?.kind==='shot';
+    for(const k of [...defenders(p),'keeper']){
+      const keeper=k==='keeper';
+      const radius=keeper?33:!kick?23:shot?26:21;
+      if(distance(p[k],ball)<radius&&ball.z<(keeper?48:29)){
+        const end=shot?keeper?'save':'block':keeper&&kick&&jobs.rush?'claim':kick?'cut':'tackle';
+        event(f,end,k);snapshot();return exit(end,nums[k]);
+      }
+    }
+    if(kick&&ball.y<=LINE){
+      const x=ball.x-kick.dx*(ball.y-LINE)/kick.dy;
+      snapshot();
+      return exit(shot&&x>LEFT+6&&x<RIGHT-6?'goal':'wide');
+    }
+    if(!kick&&f-start>=play.hold){
+      if(play.to==='shot'){
+        const {target,speed}=shotAt(ball,p);
+        kick=serve(ball,target,f,'shot',owner,speed);
+        event(f,'shot',owner);
+      }else if(play.to==='carry'){
+        event(f,'carry',owner);
+        gain(f,owner);
+      }else{
+        if(plan.tactic&&beyondLine({...p,ball},play.to)){
+          event(f,'offside',play.to);snapshot();return exit('offside',nums[play.to]);
+        }
+        const target=receiveAt(ball,p[play.to],play);
+        const kind=play.high?'loft':'low';
+        kick=serve(ball,target,f,kind,owner,passSpeed(play,distance(ball,target)));
+        event(f,kind,owner,play.to);
+        dummy=false;
+      }
+    }else if(kick&&!shot){
+      const other=squadKeys.find(k=>k!==play.to&&k!==owner);
+      if(!dummy&&ball.z<22&&distance(ball,p[other])<27){
+        event(f,'leave',other);dummy=true;
+      }
+      if(ball.z<=27&&distance(ball,p[play.to])<23){
+        event(f,'touch',play.to);
+        gain(f,play.to);
+      }else if(ball.x<40||ball.x>960||ball.y>675||distance(kick.origin,ball)>kick.d+74){
+        snapshot();return exit('miss');
+      }
+    }
+    snapshot();
+    if(f>=LIMIT&&kick?.kind!=='shot')return exit('time');
+    if(!play||play.who!==owner)return exit('choice');
+  }
+  return exit('wide');
+}
+// Signals only depend on what has already happened on the pitch. A quiet
+// possession can pass without spending the one live choice for this attack.
+function readMoment(frames,f){
+  const v=frames[f],last=frames[f-1];
+  if(!last||v.flying||v.start===f)return;
+  if(v.fourTask==='step'&&last.fourTask!=='step')return 'step';
+  if(v.tactic&&squadKeys.some(k=>offsideRisk(frames,f,k)==='near'&&!offsideRisk(frames,f-1,k)))return 'line';
+  if(backs.some(k=>v[k+'Task']==='recover'&&last[k+'Task']!=='recover'))return 'recover';
+  if(v.opening?.f===f)return 'run';
+  if(v.fourTask==='exchange'&&last.fourTask!=='exchange')return 'exchange';
+  for(const k of defenders(v)){
+    if(distance(v[k],v.ball)<115&&distance(last[k],last.ball)>=115)return 'pressure';
+    if(k==='six'||k==='two')continue;
+    const who=k==='four'?v.mark:v.cover;
+    if(!who||who===v.owner)continue;
+    if(v[k+'Task']==='shadow'&&last[k+'Task']!=='shadow')return 'draw';
+    const base=frames[v.start];
+    if(distance(v[k],v[who])<122&&distance(last[k],last[who])>=122&&
+       base[who].y-v[who].y>105&&Math.abs(base[k].x-v[k].x)>38)return 'draw';
+  }
+}
+</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const canvas=el('field'),ctx=canvas.getContext('2d',{alpha:false}),timeline=el('timeline');
+const symbols={
+  play:'M6 4v16l13-8Z',pause:'M6 5h3v14H6zM15 5h3v14h-3z',
+  move:'M4 20 19 5M6 5h13v13', shot:'M4 17V5h16v12M8 13l4-4 4 4M12 9v12',
+  pass:'M3 12h18m-6-6 6 6-6 6',skip:'M3 5v14l13-7ZM20 5v14',
+  retry:'M4 12a8 8 0 1 1 2 6M4 5v7h7',next:'M4 12h16m-7-7 7 7-7 7'
+};
+const icon=key=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+symbols[key]+'"/></svg>';
+const fmt=f=>(f/FPS).toFixed(1)+'초';
+
+const edits=[],scorers=new Map();
+let plan=makePlan(),match,draft,previous=null,index=0,active='wing',mode='ready';
+let tick=0,age=0,seconds=0,speed=1,cursor=null,showOld=false;
+let soundOn=true,soundContext=null,noiseBuffer=null;
+const tape=()=>mode==='compare'&&showOld?previous:match;
+const currentFrame=()=>tape().frames[Math.floor(tick)];
+const compareEnd=()=>Math.min(previous.frames.length,match.frames.length)-1;
+const lastTick=()=>match.frames.length-1;
+const kicker=e=>['low','loft','shot'].includes(e.kind);
+const decisions=()=>mode==='ready'||mode==='choice'||mode==='paused';
+const atStart=()=>match.startsAt[index];
+const isPass=play=>squadKeys.includes(play.to);
+const stampKey=()=>plan.level+'-'+plan.scene;
+const scoreSet=()=>scorers.get(stampKey())||new Set();
+const rounds=[];
+let sealed=null,lastAttack=null,recall=true,redo=null;
+let opponent=0, slow=null, readUsed=false;
+const attackNo=()=>rounds.length+(sealed?0:1);
+const goals=()=>rounds.filter(r=>r.goal).length;
+const retrying=()=>!sealed&&redo?.number===attackNo();
+const canRetry=()=>!!sealed&&!redo&&sealed.end!=='goal';
+const lastMoves=()=>retrying()?redo.moves:rounds[attackNo()-2]?.moves;
+const deciding=()=>!sealed&&rounds.length===2&&goals()===1;
+const winner=()=>rounds.length===3&&rounds[2].goal&&goals()===2&&!reviewing();
+const reviewing=()=>!!sealed&&(match!==sealed||decisions());
+const systemNames={zone:'지역 방어',man:'대인 방어',trap:'오프사이드 트랩',press:'전방 압박'};
+const offsideFrame=()=>(mode==='result'||mode==='compare')&&tape().end==='offside'&&Math.floor(tick)===tape().frames.length-1;
+const passRisk=k=>offsideRisk(tape().frames,Math.floor(tick),k);
+function opposition(v){
+  const badge=el('opposition');
+  badge.hidden=!v.tactic;
+  if(!v.tactic)return;
+  const state=offsideFrame()?'offside':
+    v.rush&&v.flying&&!v.shot?'rush':v.fourTask==='step'&&!v.flying?'step':v.tactic;
+  if(badge.dataset.state!==state){
+    const name={step:'라인 전진',rush:'키퍼 전진',offside:'오프사이드'}[state]||systemNames[state];
+    badge.dataset.state=state;
+    el('scheme').textContent=name;
+  }
+  const count=v.six?'3 대 4':'3 대 2';
+  if(el('sides').textContent!==count)el('sides').textContent=count;
+  if(!slow)return;
+  for(const k of receivers()){
+    const b=el('send-'+k),risk=passRisk(k);
+    if(!b||b.dataset.risk===risk)continue;
+    const ahead=risk==='ahead',near=risk==='near';
+    b.dataset.risk=risk;
+    b.dataset.ahead=ahead;
+    b.lastChild.textContent=nums[k]+(ahead?'번 앞섬':near?'번 주의':'번에게');
+    b.setAttribute('aria-label',nums[k]+'번에게 패스'+(ahead?', 현재 오프사이드 위치':near?', 오프사이드 임박':''));
+    if(k===draft.to){
+      const quick=el('quick');
+      quick.dataset.risk=risk;
+      quick.lastChild.textContent=near?'지금 패스':'즉시 패스';
+    }
+  }
+}
+function scoreboard(){
+  const bar=el('series'), n=attackNo(), score=goals();
+  const name=reviewing()?'복기':sealed&&n===3&&!canRetry()?'종료':'공격';
+  const finalChance=deciding();
+  el('attack').textContent=retrying()?'재도전':finalChance?'승부처':name+' '+n+'/3';
+  bar.dataset.retry=retrying()?'playing':redo?'used':'available';
+  const mustRetry=canRetry()&&n===2&&score===0;
+  el('locked').textContent=mustRetry?'이기려면 지금 재도전':canRetry()?'재도전 1회 · 점수 반영':redo?'재도전 사용 · 복기는 연습':'복기는 점수 유지';
+  bar.dataset.deciding=finalChance;
+  el('goals').textContent=score+'골';
+  bar.dataset.attack=n;bar.dataset.goals=score;
+  const state=finalChance?'마지막 공격. 한 골을 더 넣으면 승리합니다.':name+' '+n+'회, '+score+'골. 세 번 공격해 두 골이면 승리.';
+  bar.setAttribute('aria-label',state+(retrying()?' 재도전 중.':redo?' 재도전 사용 완료.':' 재도전 한 번 남음.'));
+  bar.querySelectorAll('i').forEach((dot,i)=>{
+    dot.className=rounds[i]?(rounds[i].goal?'scored':'stopped'):i===n-1?'current':'';
+  });
+}
+function audioReady(){
+  if(!soundOn || !window.AudioContext) return;
+  try {
+    if(!soundContext) {
+      soundContext = new AudioContext();
+      noiseBuffer = soundContext.createBuffer(1,soundContext.sampleRate,soundContext.sampleRate);
+      const samples = noiseBuffer.getChannelData(0);
+      for(let i=0;i<samples.length;i++) samples[i]=Math.random()*2-1;
+    }
+    if(soundContext.state==='suspended') soundContext.resume().catch(()=>{});
+  } catch {soundOn=false; el('sound').setAttribute('aria-pressed','false')}
+}
+function tone(hz,end,duration,level,delay=0,type='sine'){
+  if(!soundOn || !soundContext) return;
+  const a=soundContext,t=a.currentTime+delay, gain=a.createGain();
+  const src=type==='noise'?a.createBufferSource():a.createOscillator();
+  if(type==='noise'){
+    src.buffer=noiseBuffer;
+    const filter=a.createBiquadFilter();
+    filter.type='lowpass';
+    filter.frequency.setValueAtTime(hz,t);
+    filter.frequency.exponentialRampToValueAtTime(end,t+duration);
+    src.connect(filter).connect(gain);
+  }else{
+    src.type=type;
+    src.frequency.setValueAtTime(hz,t);
+    src.frequency.exponentialRampToValueAtTime(end,t+duration);
+    src.connect(gain);
+  }
+  gain.gain.setValueAtTime(0.0001,t);
+  gain.gain.exponentialRampToValueAtTime(level,t+0.008);
+  gain.gain.exponentialRampToValueAtTime(0.0001,t+duration);
+  gain.connect(a.destination); src.start(t);src.stop(t+duration);
+}
+function cue(name){
+  if(name==='kick'){
+    tone(175,47,.165,.32);tone(2700,260,.11,.19,0,'noise');
+  } else if(name==='read'){
+    tone(740,240,.22,.06,0,'triangle');tone(450,110,.26,.09,0,'noise');
+  } else if(name==='offside'){
+    tone(1860,1980,.23,.045);tone(1970,1740,.21,.04,.17);
+  } else if(name==='space'){
+    tone(340,780,.12,.06,0,'triangle');
+    tone(659,663,.19,.073,.075);
+    tone(988,996,.32,.065,.145,'triangle');
+    tone(1020,390,.34,.058,.06,'noise');
+  } else if(name==='decider'){
+    for(const t of [0,.16,.56,.72])tone(106,47,.21,.22,t);
+  } else if(name==='goal'){
+    [392,523,659,784,1046].forEach((n,i)=>tone(n,n*1.006,.43,.085,.074*i,'triangle'));
+    tone(1100,520,.96,.14,0,'noise');
+    if(winner())tone(1568,1574,.65,.08,.39,'triangle');
+  } else if(name==='block'){
+    tone(240,68,.23,.18,0,'triangle');tone(1480,190,.15,.20,0,'noise');
+  } else if(name==='rewind')tone(690,154,.25,.039,0,'triangle');
+  else if(name==='aim'){tone(530,790,.12,.075);tone(789,789,.16,.056,.084)}
+  else tone(525,620,.085,.048);
+}
+function buttons(items,chosen){
+  const actions=el('actions');
+  actions.style.setProperty('--count',items.length);
+  actions.replaceChildren();
+  for(const [id,text,symbol,primary] of items){
+    const b=document.createElement('button');
+    b.id=id;
+    if(symbol)b.innerHTML=icon(symbol);
+    b.append(text);
+    if(primary)b.className='primary';
+    if(chosen&&(!slow||id.startsWith('send-')))b.setAttribute('aria-pressed',String(id===chosen));
+    actions.append(b);
+  }
+}
+function info(tag,title,hint){
+  for(const [id,text] of [['tag',tag],['title',title],['hint',hint]]){
+    if(el(id).textContent!==text)el(id).textContent=text;
+  }
+}
+function rebuild(){
+  match=simulate(plan);
+  timeline.max=Math.max(LIMIT,lastTick());
+  const rail=document.querySelector('.rail');
+  rail.replaceChildren();
+  for(const f of match.startsAt.slice(1)){
+    const mark=document.createElement('i');
+    mark.style.left=f/timeline.max*100+'%';
+    rail.append(mark);
+  }
+}
+function chain(){
+  const now=currentFrame().index;
+  const nav=el('chain');
+  // A future touch on the timeline would give away whether a pass succeeds.
+  document.querySelectorAll('.rail i').forEach((mark,i)=>{mark.hidden=mode==='go'&&i>=now});
+  nav.replaceChildren();
+  if(mode==='compare'){
+    nav.textContent=comparisonLabel(showOld);
+    return;
+  }
+  match.startsAt.forEach((f,i)=>{
+    if(mode==='go'&&i>now)return;
+    const b=document.createElement('button');
+    const n=nums[match.frames[f].owner];
+    b.id='touch-'+i;
+    b.textContent=n;
+    b.title=fmt(f)+' · '+n+'번부터 수정';
+    b.setAttribute('aria-label',b.title);
+    b.setAttribute('aria-current',String(i===now));
+    if(i>now)b.className='future';
+    b.onclick=()=>{cue('rewind');decision(i)};
+    if(i)nav.append(document.createElement('i'));
+    nav.append(b);
+    if(i===now)nav.scrollLeft=Math.max(0,b.offsetLeft-nav.clientWidth/2);
+  });
+}
+function clockFace(){
+  const f=Math.floor(tick);
+  timeline.value=f;
+  const elapsed=fmt(f), left=(Math.max(0,LIMIT-f)/FPS).toFixed(1);
+  if(el('time').textContent!==elapsed){
+    el('time').textContent=elapsed;
+    timeline.setAttribute('aria-valuetext',elapsed);
+  }
+  if(el('remaining').textContent!==left)el('remaining').textContent=left;
+  el('clock').classList.toggle('urgent',LIMIT-f<2.5*FPS);
+  timeline.parentElement.style.setProperty('--progress',100*f/timeline.max+'%');
+}
+function actionName(move){
+  if(move.to==='carry')return '드리블';
+  if(move.to==='shot')return '슛하기';
+  return nums[move.to]+'번 '+(move.high?'로빙':'패스');
+}
+function markFor(v,k){
+  const who=assigned(v,k);
+  return who&&v[k+'Task']!=='step'&&distance(v[who],v[k])<174?who:null;
+}
+function isolated(v){
+  return v.fourTask==='shadow'&&v.fiveTask==='shadow'&&backs.every(k=>distance(v[k],v[v.owner])>125);
+}
+function passFeedback(pass,won){
+  if(!pass)return '';
+  const v=match.frames[pass.f-1]||match.frames[0];
+  const back=recovering(v);
+  if(!back)return '';
+  const who=assigned(v,back),side=nums[back]+'번',target=nums[pass.to]+'번';
+  if(won){
+    if(who!==pass.to)return side+'이 '+nums[who]+'번 쪽으로 돌아서자 '+target+'이 받았어요.';
+    return '';
+  }
+  if(nums[back]===match.by&&who===pass.to){
+    const free=squadKeys.find(k=>k!==pass.to&&k!==pass.who);
+    return side+'이 '+target+' 쪽으로 복귀했어요. '+nums[free]+'번 쪽도 살펴보세요.';
+  }
+  const partner=back==='four'?'five':'four';
+  if(nums[partner]===match.by&&v[partner+'Task']==='lane'&&assigned(v,partner)===pass.to){
+    return nums[partner]+'번이 '+side+' 자리를 메웠어요. 공을 띄워 보세요.';
+  }
+  return '';
+}
+function spaceWon(){
+  if(mode==='choice'&&!edits.length&&active===draft.who){
+    return match.events.findLast(e=>e.f===tick&&e.pull)?.pull;
+  }
+}
+const pullText=({runner,back})=>nums[runner]+'번이 '+nums[back]+'번을 끌어냈어요.';
+function victory(){
+  const used=new Set(['wing',...match.events.filter(e=>e.kind==='touch').map(e=>e.who)]);
+  const strike=match.events.find(e=>e.kind==='shot').f;
+  const v=match.frames[Math.max(0,strike-1)];
+  const who=nums[match.owner]+'번';
+  const decoys=assignments(plan.watch).filter(a=>!used.has(a.who)&&
+    match.frames.some((v,i)=>i>0&&v[a.back+'Task']==='shadow'&&distance(v[a.back],v[a.who])<150));
+  const pull=match.events.findLast(e=>e.pull)?.pull;
+  let message=pull?pullText(pull):'';
+  if(!plan.tactic&&decoys.length===2)message='두 선수가 수비를 끌어내 돌파할 길이 열렸어요.';
+  else if(!plan.tactic&&decoys.length)message=nums[decoys[0].who]+'번이 '+nums[decoys[0].back]+'번을 끌어냈어요.';
+  for(const k of backs){
+    if(message||plan.tactic)break;
+    const followed=k==='four'?v.mark:v.cover;
+    if(followed&&!used.has(followed)&&distance(v[k],v[followed])<170){
+      message=nums[followed]+'번이 '+nums[k]+'번을 끌어냈어요. ';break;
+    }
+  }
+  const passes=match.events.filter(e=>e.kind==='touch');
+  const lastPass=match.events.findLast(e=>e.kind==='low'||e.kind==='loft');
+  if(lastPass?.to===match.owner)message=passFeedback(lastPass,true)||message;
+  if(!message){
+    const path=['wing',...passes.map(e=>e.who)];
+    if(path.some((k,i)=>i>=2&&path[i-2]===k))message='원투패스로 수비를 벗겼어요. ';
+    else if(match.events.some(e=>e.kind==='loft'))message='수비 위로 띄운 패스가 통했어요. ';
+    else if(passes.length===1)message='패스 한 번으로 골을 만들었어요.';
+    else message=passes.length?'패스 '+passes.length+'번으로 마무리했어요.':'드리블로 직접 돌파했어요.';
+  }
+  return [who+' 득점!',message.trim()];
+}
+function resultCopy(){
+  const by=match.by===1?'골키퍼':match.by+'번';
+  const defender=by+(match.by===1?'가':'이');
+  switch(match.end){
+    case 'goal':return victory();
+    case 'block':return [defender+' 슛을 막았어요','동료를 옆으로 뛰게 해 수비를 끌어내거나, 한 번 더 패스해 보세요.'];
+    case 'offside':{
+      const {f,who}=match.events.at(-1),{start}=match.frames[f];
+      const step=FPS/2;
+      for(let t=(Math.ceil((f-start)/step)-1)*step;t>=0;t-=step){
+        if(!beyondLine(match.frames[start+Math.max(1,t)],who)){
+          return [by+' 오프사이드',fmt(f-start)+'엔 늦었어요. '+fmt(t)+'에 차면 '+by+'이 아직 선 뒤에 있어요.'];
+        }
+      }
+      return [by+' 오프사이드','공을 찰 때 선을 넘었어요. 받는 선수의 출발을 늦추거나 다른 동료를 노려 보세요.'];
+    }
+    case 'claim':return ['키퍼가 나와 잡았어요','중앙에 띄우면 키퍼가 나와요. 짧은 땅볼이나 측면을 노려 보세요.'];
+    case 'save':return ['골키퍼 선방','슈팅 거리를 좁히거나, 반대쪽으로 공을 돌려 키퍼를 흔들어 보세요.'];
+    case 'tackle':return [by+'에게 뺏겼어요',plan.plays[currentFrame().index]?.hold>0?'킥을 앞당기거나 압박을 피해 드리블할 곳을 바꿔 보세요.':'받기 전 동선부터 바꿔 수비와 거리를 벌려 보세요.'];
+    case 'cut':{
+      const kick=match.events.findLast(e=>e.kind==='low'||e.kind==='loft');
+      const title=defender+' 패스를 끊었어요';
+      if(plan.tactic&&kick){
+        const other=squadKeys.find(k=>k!==kick.who&&k!==kick.to);
+        const v=match.frames.at(-1);
+        const space=k=>Math.min(...defenders(v).map(d=>distance(v[k],v[d])),distance(v[k],v.keeper));
+        if(!beyondLine(match.frames[kick.f],other)&&space(other)>Math.max(122,space(kick.to)+50)){
+          return [title,nums[kick.to]+'번 쪽이 막혔어요. 수비와 거리가 먼 '+nums[other]+'번도 노려 보세요.'];
+        }
+        if(kick.kind==='loft')return [title,'공이 떠 있는 사이 수비가 따라왔어요. 가까운 동료에게 땅볼을 보내 보세요.'];
+        if(Math.abs(v[kick.to].x-500)<138&&v[kick.to].y<360){
+          return [title,'중앙에 수비가 있어요. 동료를 옆으로 뛰게 하거나 킥 시간을 바꿔 보세요.'];
+        }
+      }
+      return [title,passFeedback(kick,false)||'패스 길목에 수비가 있어요. 동료를 움직이거나 공을 띄워 보세요.'];
+    }
+    case 'time':return ['공격 시간 종료','10초 안에 슛을 놓아야 합니다. 킥 시간을 줄이면 원터치로 연결할 수 있어요.'];
+    case 'wide':return ['골라인 밖으로','동료의 침투 지점을 바꿔 보세요.'];
+    default:return ['패스가 지나갔어요','공이 출발한 뒤에는 방향이 바뀌지 않아요. 받는 동선을 맞춰 보세요.'];
+  }
+}
+const kickoffTips={
+  zone:'수비는 구역을 지켜요. 동시 침투로 양쪽을 벌리거나 짧게 주고받아 보세요.',
+  man:'수비가 한 명씩 따라와요. 두 동료를 벌리고 7번으로 돌파해 보세요.',
+  trap:'주황 선을 넘기 전에 패스하세요. 킥을 당기거나 동료 출발을 늦춰 보세요.',
+  press:'압박이 오기 전에 내주세요. 반대쪽 동료에게 띄우는 방법도 있어요.'
+};
+function matchIntro(v){
+  const label='상대 '+String(opponent+1).padStart(2,'0')+' · '+systemNames[v.tactic];
+  const tip=plan.scene===7?'수비 넷을 한쪽으로 끌어내고 반대쪽을 노리세요.':kickoffTips[v.tactic];
+  const title=attackNo()===1?'세 번 공격해 두 골 넣기':'다시 한 번 노려 보세요';
+  return info(label,title,tip);
+}
+function planningCopy(){
+  const v=currentFrame(), owner=v.owner;
+  const n=nums[owner]+'번',target=nums[draft.to];
+  const tag=fmt(tick)+' · '+n+' 소유';
+  const pull=spaceWon();
+  if(pull){
+    const next=distance(v[owner],goal)>315?'드리블로 더 파고드세요.':'다시 붙기 전에 슛을 노려 보세요.';
+    return info('유인 성공 · '+fmt(tick),n+' 앞이 열렸어요!',pullText(pull)+' '+next);
+  }
+  if(mode==='paused'&&v.flying){
+    if(v.shot)return info(tag,'이미 슛을 찼어요','이 슛을 바꾸려면 한 수 전으로 돌아가세요. 계속을 누르면 결과를 볼 수 있어요.');
+    return info(tag,'이미 패스가 출발했어요','공은 그대로 날아갑니다. 받는 선수를 끌면 지금부터 움직임을 바꿀 수 있어요.');
+  }
+  if(mode==='paused'&&!edits.length)return info(tag,'멈춘 자리에서 수정','선수를 끌면 여기부터 다시 뜁니다. 오른쪽 위 등번호로 이전 패스도 수정할 수 있어요.');
+  if(!tick&&!plan.plays.length&&active===owner&&!lastMoves()&&isPass(draft)&&
+     ['ten','nine'].every(k=>!draft.runs[k].route[0].auto)){
+    const hint=v.tactic==='trap'?'라인이 올라오면 선을 넘기 전에 즉시 패스하세요.':
+      v.tactic?'주황 점선은 오프사이드 기준이에요. 선을 넘기 전에 공을 보내세요.':'하늘색은 동료의 침투, 주황색은 수비의 움직임이에요.';
+    return info(tag,'10번과 9번이 함께 뜁니다',hint);
+  }
+  if(!tick&&!plan.plays.length&&!edits.length&&active===owner){
+    const w=plan.watch;
+    if(retrying())return info('득점 반영 · 공격 '+attackNo()+'/3',deciding()?'결승골에 다시 도전!':'같은 자리에서 재도전',
+      redo.hint);
+    if(deciding()){
+      const tip=w?.other?'두 길을 막고 있어요. 수비가 따라가면 7번 앞이 비어요.':
+        w?nums[w.back]+'번이 '+nums[w.who]+'번을 경계해요. 따라가다 돌아설 수 있어요.':
+        '동료가 뛸 때 수비가 비우는 자리를 노려 보세요.';
+      return info('마지막 공격 · 현재 1골','한 골 더 넣으면 승리!',tip);
+    }
+    if(w){
+      const tag=(attackNo()===3?(goals()===2?'완승 도전':'마지막 공격'):'두 번째 공격')+' · 지난 작전 유지';
+      if(w.other){
+        const right=w.back==='four'?w:w.other, left=right===w?w.other:w;
+        return info(tag,'두 길을 막고 있어요','5번은 '+nums[left.who]+'번, 4번은 '+nums[right.who]+'번을 노려요. 둘 다 끌어내면 어디가 빌까요?');
+      }
+      const lane=w.x<360?'왼쪽':w.x>645?'오른쪽':'중앙';
+      const cue=lane+(w.high?' 로빙':w.returning?' 리턴 패스':' 침투');
+      let hint=w.repeat?'같은 길을 두 번 봤어요. 이번엔 반대쪽을 노려 보세요.':
+        cue+' 경계 중. 지난 동선은 두고 패스만 바꿔 보세요.';
+      if(plan.scene===1)hint='수비가 깊게 버텨요. 마크가 움직일 때까지 기다려 보세요.';
+      if(plan.scene===3)hint='다른 수비수가 공을 압박해요. 패스를 한 박자 앞당겨 보세요.';
+      return info(tag,nums[w.back]+'번이 '+nums[w.who]+'번을 경계해요',hint);
+    }
+    if(v.tactic)return matchIntro(v);
+    const topics=[
+      ['세 번 공격해 두 골 넣기','‘동시 침투’를 누르고 재생하세요. 느려지면 받을 동료를 골라요.'],
+      ['중앙을 비워 보세요','수비가 깊게 내려서요. 두 동료를 서로 반대쪽으로 뛰게 해 보세요.'],
+      ['패스 길목을 노립니다','세 번의 공격에서 두 골을 넣으세요. 수비를 넘기려면 공을 띄워 보세요.'],
+      ['한 발 빠르게','세 번의 공격에서 두 골을 넣으세요. 킥을 0초로 줄이면 원터치로 연결해요.']
+    ];
+    return info('공격 '+attackNo()+' · 10초 안에 슛',...topics[plan.scene]);
+  }
+  if(atStart()+draft.hold>LIMIT)return info(tag,'시간이 얼마 없어요','지금 타이밍으로는 공을 차기 전에 끝납니다. 킥을 앞당기고 슛을 노리세요.');
+  if(tick&&!edits.length&&isolated(v)&&active===owner){
+    return info(tag,'수비 둘이 따라갔어요','공을 몰고 빈 곳으로 달리거나, 수비가 돌아오기 전에 슛을 노리세요.');
+  }
+  if(draft.to==='shot'){
+    const goalDistance=distance(v[owner],goal);
+    return info(tag,n+'의 슈팅',goalDistance>330?'아직 골문이 멉니다. 가까이 가면 키퍼가 반응할 시간이 줄어들어요.':'선수가 빈 각도를 노립니다. 압박을 받으면 슛에 힘이 덜 실려요.');
+  }
+  if(draft.to==='carry')return info(tag,n+'의 드리블','공을 몰고 갈 곳을 찍으세요. 동료가 침투할 시간을 벌 수 있어요.');
+  if(active!==owner){
+    const role=active===draft.to?'받을 자리를':'유인할 동선을';
+    return info(tag,nums[active]+'번이 '+(active===draft.to?'받는 패스':'뛰어들 공간'),role+' 바꾸려면 잔디를 찍으세요. 출발을 늦춰 마크를 벗길 수도 있어요.');
+  }
+  if(v.tactic&&beyondLine(v,draft.to))return info(tag,target+'번이 앞서 있어요','지금 패스하면 오프사이드예요. 받는 동료를 바꾸거나 공을 더 몰아 보세요.');
+  const threat=defenders(v).find(k=>distance(v[k],v[owner])<104);
+  if(threat)return info(tag,nums[threat]+'번이 붙었어요','킥을 앞당겨 바로 내주거나, 압박 반대편으로 빠져나가세요.');
+  if(draft.high)return info(tag,target+'번에게 띄우기',v.tactic?'수비를 넘길 수 있어요. 중앙에 오래 뜨면 키퍼가 나와 잡아요.':'수비 위로 보냅니다. 높은 공은 느려서 수비가 복귀할 시간도 길어져요.');
+  if(v.tactic){
+    const near=distance(v[owner],v[draft.to])<265;
+    return info(tag,target+'번에게 '+(near?'짧은 패스':'긴 패스'),near?'짧은 땅볼로 빠르게 연결해요. 받을 때 수비가 붙으면 원터치를 노려 보세요.':
+      '패스 길목이 길면 끊기기 쉬워요. 동료를 가까이 부르거나 공을 띄워 보세요.');
+  }
+  if(!edits.length&&v.index===1&&owner==='ten'&&plan.scene===0){
+    return info(tag,'7번이 다시 뜁니다','7번에게 돌려주거나 반대편 9번을 보세요. 주황색 선은 수비가 쫓는 선수예요.');
+  }
+  const guard=markFor(v,'four');
+  info(tag,n+'의 다음 선택',guard?'4번이 '+nums[guard]+'번을 따라갑니다. 반대쪽을 살피거나 침투 경로를 바꿔 보세요.':'받을 동료를 고르세요. 공을 준 선수도 계속 달립니다.');
+}
+const styleNames={chase:'추격형',read:'예측형',press:'압박형',switch:'교대형'};
+const receivers=()=>['wing','ten','nine'].filter(k=>k!==draft.who);
+const recovering=v=>backs.find(k=>v[k+'Task']==='recover');
+const turnLine=(v,k)=>nums[k]+'번이 '+nums[assigned(v,k)]+'번 쪽으로 복귀!';
+function readLine(v){
+  const risk=passRisk(draft.to);
+  if(risk==='ahead')return nums[draft.to]+'번이 선을 넘었어요';
+  if(risk==='near')return nums[draft.to]+'번, 라인 돌파 직전!';
+  if(v.fourTask==='step')return '수비 라인이 올라와요!';
+  const back=recovering(v);
+  if(back)return turnLine(v,back);
+  if(v.opening&&slow.why==='run')return nums[v.opening.who]+'번이 빈틈으로!';
+  if(slow.why==='pressure'){
+    const near=defenders(v).reduce((a,b)=>distance(v[a],v.ball)<distance(v[b],v.ball)?a:b);
+    return nums[near]+'번이 공에 붙어요';
+  }
+  if(v.fourTask==='zone')return '수비가 구역을 지켜요';
+  if(v.fourTask==='man')return '4번이 '+nums[v.mark]+'번을 따라가요';
+  if(v.fourTask==='exchange')return '교대 중 · 4번은 '+nums[v.mark]+'번, 5번은 '+nums[v.cover]+'번';
+  const lane=backs.find(k=>v[k+'Task']==='lane');
+  if(lane)return nums[lane]+'번이 길목을 지켜요';
+  if(isolated(v))return '수비 둘이 따라갔어요';
+  const shadow=backs.find(k=>v[k+'Task']==='shadow');
+  if(shadow)return nums[shadow]+'번이 '+nums[shadow==='four'?v.mark:v.cover]+'번을 따라가요';
+  const press=backs.find(k=>v[k+'Task']==='press'&&distance(v[k],v.ball)<116);
+  if(press)return nums[press]+'번이 공에 붙어요';
+  const screen=backs.find(k=>v[k+'Task']==='screen'&&plan.pair[k]==='read');
+  if(screen)return nums[screen]+'번이 길목을 지켜요';
+  const marker=backs.find(k=>v[k+'Task']==='mark');
+  if(!marker)return '어디로 보낼까요?';
+  const n=marker==='four'?v.mark:v.cover;
+  if(plan.pair[marker]==='read'&&v[marker+'Task']==='mark')return nums[marker]+'번이 중앙을 지켜요';
+  return nums[marker]+'번이 '+nums[n]+'번을 따라가요';
+}
+function readClock(){
+  const left=Math.max(0,slow.kick-tick);
+  el('readFill').style.transform='scaleX('+(left/slow.span)+')';
+  const value=(Math.ceil(left*10/(FPS*slow.rate))/10).toFixed(1)+'초';
+  if(el('readLeft').textContent!==value)el('readLeft').textContent=value;
+  el('readClock').classList.toggle('urgent',left<slow.span*.3);
+}
+// The ball keeps its original release time. Stretch only the remaining
+// decision window, so a late read gets as much real time as an early one.
+function openRead(prev){
+  if(slow||readUsed||sealed||!isPass(draft)||draft.hold<FPS)return;
+  const kick=atStart()+draft.hold;
+  if(kick>LIMIT)return;
+  for(let f=Math.floor(prev)+1;f<=tick&&f<=kick-12;f++){
+    if(f===lastTick())break;
+    const why=readMoment(match.frames,f);
+    if(!why)continue;
+    const span=kick-f,seconds=[4,3,2.2][plan.level];
+    const line=why==='step'||why==='line';
+    const rate=+clamp(span/(FPS*seconds),.05,line?[.22,.27,.4][plan.level]:.75).toFixed(2);
+    tick=f;
+    active=draft.who;
+    readUsed=true;
+    slow={kick,span,paused:false,rate,why};
+    cue('read');
+    display();
+    break;
+  }
+}
+function sendPass(to,now=false){
+  if(!slow||!receivers().includes(to))return;
+  // Keep every frame already seen. An early pass starts on the next frame.
+  if(now||to!==draft.to){
+    const hold=now?Math.floor(tick)-atStart()+1:draft.hold;
+    draft={...draft,to,hold};
+    plan=record(plan,index,draft);
+    rebuild();
+  }
+  slow=null;
+  cue('tap');
+  display();
+}
+function liveCopy(){
+  const v=currentFrame(),e=match.events.findLast(evt=>evt.f<=tick);
+  if(slow){
+    const target=nums[draft.to]+'번';
+    let tip='받을 선수를 누르세요. '+(slow.paused?'재생하면 선택 시간이 다시 흘러요.':'그대로 두면 '+target+'에게 '+(draft.high?'띄웁니다.':'보냅니다.'));
+    const risk=passRisk(draft.to);
+    if(v.fourTask==='step')tip='주황 선을 보세요. '+target+'이 넘기 전까지 패스를 당길 수 있어요.';
+    if(risk==='near')tip='곧 오프사이드예요. 주황색 ‘지금 패스’를 누르세요.';
+    else if(risk==='ahead'){
+      const safe=receivers().find(k=>!beyondLine(v,k));
+      tip=safe?nums[safe]+'번은 아직 선 뒤에 있어요. 공을 차는 순간의 위치로 판정해요.':'두 명 다 앞섰어요. 복기에서 킥을 앞당겨 보세요.';
+    }else if(slow.why==='line'){
+      const other=receivers().find(k=>k!==draft.to&&passRisk(k));
+      if(other)tip=nums[other]+'번이 선에 가까워요. '+target+' 쪽은 아직 여유가 있어요.';
+    }
+    return info(slow.paused?'선택 대기 중':'슬로 모션 · '+slow.rate+'×',readLine(v),tip);
+  }
+  const tag='공격 중 · '+fmt(tick);
+  if(e?.kind==='leave'&&tick-e.f<33)return info(tag,nums[e.who]+'번이 흘렸어요','뒤에서 달려오는 동료에게 길을 열어 줍니다.');
+  if(v.shot)return info(tag,nums[v.owner]+'번 슈팅!','');
+  if(v.flying&&v.rush)return info(tag,'키퍼가 나옵니다!','공이 떨어질 곳으로 키퍼가 달려 나와요.');
+  if(v.flying){
+    const kick=match.events.findLast(e=>e.f<=tick&&kicker(e));
+    return info(tag,nums[v.owner]+'번 → '+nums[kick.to]+'번',kick.kind==='loft'?'수비 머리 위로 띄웁니다.':'동료가 달려오는 곳으로 내줍니다.');
+  }
+  const back=recovering(v);
+  if(back)return info(tag,turnLine(v,back),'따라가던 선수를 놓고 패스 길목으로 돌아섰어요.');
+  if(v.opening&&tick-v.opening.f<52)return info(tag,nums[v.opening.who]+'번이 빈틈으로!','동료가 스스로 방향을 바꿔 수비 사이를 노립니다.');
+  if(isolated(v))return info(tag,'수비 둘이 따라갔어요',nums[v.owner]+'번 앞에 공간이 생겼어요.');
+  if(v.fourTask==='step')return info(tag,'수비 라인 전진','공을 찰 때 주황 선을 넘어가 있으면 오프사이드예요.');
+  if(v.fourTask==='zone')return info(tag,'수비가 구역을 지켜요','수비 사이가 벌어지면 빈틈을 노려 보세요.');
+  const mark=markFor(v,'four');
+  const tip=v.tactic?'주황 점선을 넘기 전에 패스해야 해요.':'주황색 선을 보면 수비가 따라가는 선수를 알 수 있어요.';
+  info(tag,nums[v.owner]+'번이 전진합니다',mark?'4번이 '+nums[mark]+'번을 따라가고 있어요.':tip);
+}
+function compareCopy(){
+  const v=currentFrame(), key=focusBack();
+  const side=comparisonLabel(showOld);
+  if(squadKeys.includes(key)){
+    const hint=offsideFrame()?'공을 찰 때 이미 선을 넘었어요. 다른 화면과 비교해 보세요.':
+      v.flying?'이미 공이 출발했어요. 출발 이후에는 선을 넘어도 돼요.':'같은 시각에 선수가 주황 선을 넘었는지 살펴보세요.';
+    return info(side+' · '+fmt(tick),nums[key]+'번과 오프사이드 선',hint);
+  }
+  const who=assigned(v,key);
+  const label=key==='keeper'?'골키퍼 위치':who?nums[key]+'번 → '+nums[who]+'번':nums[key]+'번의 위치';
+  info(side+' · '+fmt(tick),label,'같은 시각의 수비 위치예요. 두 화면을 번갈아 보거나 시간 막대를 움직여 보세요.');
+}
+function matchTitle(){
+  const score=goals();
+  return score+'골 · '+(score===3?'완승!':score===2?'승리!':'패배');
+}
+function panel(){
+  if(mode==='compare'){
+    compareCopy();
+    return buttons([['before',comparisonLabel(true)],['after',comparisonLabel(false)],['done','결과로','retry']],showOld?'before':'after');
+  }
+  if(mode==='result'){
+    const won=match.end==='goal', last=rounds.length===3;
+    let [title,hint]=resultCopy();
+    let tag='공격 종료 · '+fmt(tick);
+    const retry=canRetry();
+    if(reviewing()){
+      title='복기 · '+title;
+      tag='공식 기록 유지 · '+fmt(tick);
+      hint=(won?hint+' ':'')+'복기는 점수와 수비 기억을 바꾸지 않아요.';
+    }else if(retry&&goals()===1&&last){
+      tag='마지막 공격 · '+fmt(tick);
+      hint='재도전에서 한 골 넣으면 이겨요. '+hint;
+    }else if(last){
+      if(winner()){
+        tag='마지막 공격 · '+fmt(tick);
+        hint=nums[match.owner]+'번의 결승골! '+hint;
+      }else{
+        const ending=won?nums[match.owner]+'번이 마무리했어요. ':title+'. ';
+        hint=ending+'다음 대결은 수비 성격이 달라져요.';
+      }
+      title=matchTitle();
+    }else{
+      const next=rounds.at(-1).watch;
+      if(won&&next)hint+=' 다음엔 '+nums[next.who]+'번을 경계해요.';
+    }
+    info(tag,title,hint);
+    const options=[['retry','직전 복기','retry'],previous?['compare','수비 비교']:['zeroEdit','처음 복기','move']];
+    if(retry)options.push(['redo','재도전',null,true]);
+    options.push(['newPlay',last?'다음 상대':'다음 공격','next',!retry]);
+    return buttons(options);
+  }
+  if(mode==='go'){
+    liveCopy();
+    if(slow){
+      const options=receivers().map(k=>['send-'+k,nums[k]+'번에게','pass']);
+      return buttons([...options,['quick','즉시 패스','pass'],['skip','결과 보기','skip']],'send-'+draft.to);
+    }
+    return buttons([['pause','작전 정지','pause'],['skip','결과 보기','skip']]);
+  }
+  planningCopy();
+  const passes=receivers().map(k=>['to-'+k,nums[k]+'번에게','pass']);
+  buttons([...passes,['carry','드리블','move'],['shot','슛','shot']],isPass(draft)?'to-'+draft.to:draft.to);
+}
+function display(){
+  const playing=mode==='go',result=mode==='result',editing=decisions(),compare=mode==='compare';
+  const carrier=active===draft.who;
+  const delay=carrier?draft.hold:draft.runs[active].delay;
+  el('sceneNo').textContent=(plan.tactic?'실전 ':'훈련 ')+(plan.scene%4+1)+'/4';
+  el('fixture').value=plan.scene;
+  el('level').value=plan.level;
+  const {rank}=matchLevel(plan);
+  el('rank').hidden=!rank;
+  el('rank').textContent=rank?rank+'단계':'';
+  for(const k of squadKeys){
+    const b=el(k);
+    b.disabled=compare||!!slow&&k===draft.who;
+    b.setAttribute('aria-current',String(k===(compare?currentFrame().owner:active)));
+    b.classList.toggle('scored',scoreSet().has(k));
+    b.querySelector('span').textContent=slow&&k!==draft.who?(k===draft.to?'예정':'변경'):compare?(k===currentFrame().owner?'볼 소유':'침투'):
+      k===draft.who?'볼 소유':k===draft.to?'받기':'침투';
+  }
+  el('when').textContent=compare?'비교 시각':nums[active]+'번 '+(carrier?draft.to==='carry'?'드리블':'킥':'출발');
+  el('delay').textContent=fmt(compare?tick:delay);
+  el('earlier').disabled=compare?tick<=0:!editing||delay<=(carrier&&draft.to==='carry'?FPS/2:0);
+  el('later').disabled=compare?tick>=compareEnd():!editing||delay>=(carrier?FPS*2.5:FPS*1.5);
+  el('undo').disabled=!edits.length||!editing;
+  el('back').disabled=compare||tick===0;
+  el('loft').setAttribute('aria-pressed',String(draft.high&&isPass(draft)));
+  el('loft').disabled=!editing||!isPass(draft);
+  const switchTitle=comparingAttacks()?(showOld?'이번 보기':'지난 보기'):(showOld?'수정 후 보기':'수정 전 보기');
+  const title=slow?.paused?'계속':compare?switchTitle:playing?'일시정지':result?'전체 재생':mode==='paused'&&(!edits.length||currentFrame().flying)?'계속':actionName(draft);
+  el('play').innerHTML=icon(playing&&!slow?.paused?'pause':'play')+title;
+  el('speed').disabled=!!slow;
+  el('speed').textContent=(slow?.rate??speed)+'×';
+  document.body.dataset.read=slow?(slow.paused?'paused':'open'):'off';
+  el('zero').hidden=!!slow;
+  el('readClock').hidden=!slow;
+  if(slow){
+    el('readLabel').textContent=slow.paused?'선택 대기':plan.tactic?'킥까지':'패스 선택';
+    readClock();
+  }
+  timeline.disabled=lastTick()===0;
+  timeline.max=compare?compareEnd():Math.max(LIMIT,lastTick());
+  const opening=editing&&!tick&&!plan.plays.length;
+  const swap=opening&&!!lastMoves();
+  const burst=opening&&!swap&&['nine','ten'].every(k=>draft.runs[k].route[0].auto);
+  el('burst').hidden=!burst;
+  el('recall').hidden=!swap;
+  el('recall').textContent=recall?'기본 동선':'지난 작전';
+  el('back').hidden=swap||burst;
+  document.body.dataset.review=String(!!reviewing());
+  document.body.dataset.space=String(!!spaceWon());
+  scoreboard();
+  panel();chain();clockFace();
+  document.body.dataset.mode=mode;
+  document.body.dataset.outcome=result?match.end:'';
+  opposition(currentFrame());
+}
+function show(next,f){
+  slow=null;
+  mode=next;tick=clamp(f,0,lastTick());age=0;cursor=null;
+  display();
+}
+const comparingAttacks=()=>!!lastAttack&&previous===lastAttack;
+function focusBack(){
+  if(match.end==='claim'||previous?.end==='claim')return 'keeper';
+  if(comparingAttacks()&&plan.watch)return plan.watch.back;
+  const foul=previous.end==='offside'?previous:match.end==='offside'?match:null;
+  if(foul)return foul.events.at(-1).who;
+  if(previous.by===1)return 'keeper';
+  return fullBackLine.find(k=>nums[k]===previous.by)||'four';
+}
+function comparisonMoment(){
+  const end=compareEnd();
+  if(!comparingAttacks())return end;
+  const back=focusBack();
+  let f=end,best=-1;
+  // Open on the clearest change in marking before either shot is struck.
+  for(let t=1;t<=end;t++){
+    const a=previous.frames[t],b=match.frames[t];
+    if(a.shot||b.shot)break;
+    const gap=distance(a[back],b[back]);
+    if(gap>best){best=gap;f=t}
+  }
+  return f;
+}
+function comparisonLabel(before){
+  return comparingAttacks()?(before?'지난 공격':'이번 공격'):(before?'수정 전':'수정 후');
+}
+function compareAt(before,f){
+  showOld=before;
+  show('compare',clamp(f,0,compareEnd()));
+}
+function nextOrder(v,useSaved=recall){
+  const saved=lastMoves();
+  if(useSaved&&saved?.[index]?.who===v.owner&&
+     plan.plays.slice(0,index).every((p,i)=>p.to===saved[i]?.to))return resolvePlay(v,saved[index]);
+  const order=makePlay(v);
+  if(v[v.owner].y<=315)order.to='shot';
+  return order;
+}
+function loadDraft(i){
+  index=i;
+  const v=match.frames[atStart()];
+  draft=plan.plays[i]?resolvePlay(v,plan.plays[i]):nextOrder(v);
+  active=draft.who;
+  edits.length=0;
+}
+function decision(i){
+  loadDraft(i);
+  show(i?'choice':'ready',atStart());
+}
+// A replay keeps its initial scouting report. Only "next attack" advances it.
+function stage(scene,reset=true){
+  const live=!!shapes[scene].wing,same=scene===plan.scene;
+  if(!same&&(live||plan.tactic))reset=true;
+  if(reset){
+    if(!live||!same)opponent=0;
+  }else if(rounds.length===3&&same)opponent=live?opponent+1:(opponent+1)%pairs.length;
+  readUsed=false;
+  if(reset||rounds.length===3){
+    rounds.length=0;
+    lastAttack=null;redo=null;
+  }else if(sealed)lastAttack=sealed;
+  sealed=null;previous=lastAttack;recall=true;
+  plan=makePlan(scene,plan.level,rounds.at(-1)?.watch,opponent);
+  rebuild();decision(0);
+  if(deciding())cue('decider');
+}
+// A review never changes an official result. A retry reopens just that
+// slot with the original pre-attack defence and checks each touch anew.
+function retryAttack(){
+  if(!canRetry()||mode!=='result')return;
+  const lost=rounds.pop();
+  redo={number:rounds.length+1,moves:lost.moves,hint:lost.hint};
+  previous=sealed;
+  sealed=null;readUsed=false;recall=true;
+  plan={...plan,plays:[]};
+  rebuild();decision(0);
+  cue('rewind');
+}
+function sealAttack(){
+  if(sealed)return;
+  sealed=match;
+  rounds.push({
+    goal:match.end==='goal',
+    hint:match.end==='goal'?'':resultCopy()[1],
+    watch:learn(plan.watch,match),
+    moves:plan.plays.slice(0,currentFrame().index+1)
+  });
+}
+function finish(sound=true){
+  showOld=false;
+  tick=lastTick();
+  if(match.end==='choice'){
+    decision(currentFrame().index);
+    if(sound)cue(spaceWon()?'space':'aim');
+  }else{
+    sealAttack();
+    if(match.end==='goal'&&!reviewing()){
+      const earned=scoreSet();
+      earned.add(match.owner);scorers.set(stampKey(),earned);
+    }
+    loadDraft(currentFrame().index);
+    show('result',tick);
+    if(sound)cue(match.end==='goal'?'goal':match.end==='offside'?'offside':'block');
+  }
+}
+function pauseAt(f){
+  const t=clamp(Math.floor(f),0,lastTick());
+  if(t===lastTick())return finish(false);
+  loadDraft(match.frames[t].index);
+  const onTouch=t===atStart()&&mode!=='go';
+  show(onTouch?(index?'choice':'ready'):'paused',t);
+}
+function play(){
+  audioReady();
+  if(slow){
+    slow.paused=!slow.paused;
+    return display();
+  }
+  if(mode==='compare')return compareAt(!showOld,tick);
+  if(mode==='go')return pauseAt(tick);
+  if(mode==='result'||mode==='paused'&&!edits.length){
+    const start=mode==='result'?0:tick;
+    loadDraft(match.frames[start].index);
+    return show('go',start);
+  }
+  const start=Math.floor(tick);
+  if(match.end!=='choice'&&edits.length)previous=match;
+  plan=record(plan,index,draft);
+  rebuild();
+  edits.length=0;
+  if(lastTick()<=start)finish();else show('go',start);
+}
+function selectPlayer(k){
+  if(slow)return sendPass(k);
+  if(mode==='compare')return;
+  if(mode==='go')pauseAt(tick);
+  if(mode==='result')decision(Math.min(plan.plays.length-1,currentFrame().index));
+  active=k;
+  cursor=null;display();
+}
+function change(next,fromStart=false,useSaved=recall){
+  edits.push({draft,active,tick,mode,recall});
+  recall=useSaved;
+  if(edits.length>40)edits.shift();
+  draft=next;cursor=null;
+  if(fromStart)show(index?'choice':'ready',atStart());
+  else display();
+}
+function pick(to){
+  const hold=to==='carry'?Math.max(draft.hold,FPS/2):draft.hold;
+  change({...draft,to,hold},true);
+}
+function timing(delta){
+  if(mode==='compare')return compareAt(showOld,tick+delta);
+  if(active===draft.who){
+    // Live releases can fall between the half-second editing steps.
+    const step=FPS/2,round=delta<0?Math.ceil:Math.floor;
+    const hold=clamp(round(draft.hold/step)*step+delta,draft.to==='carry'?step:0,5*step);
+    change({...draft,hold},true);
+  }else{
+    const run=draft.runs[active];
+    change({...draft,runs:{...draft.runs,[active]:{...run,delay:run.delay+delta}}},true);
+  }
+}
+function playAt(p){
+  if(!decisions())return;
+  if(p.y<=LINE+17&&p.x>LEFT-35&&p.x<RIGHT+35){pick('shot');return}
+  change(command(draft,active,Math.floor(tick)-atStart(),boundRun(p)));
+}
+function update(dt){
+  age+=dt;seconds+=dt;
+  if(mode!=='go'||slow?.paused)return;
+  const prev=tick;
+  tick=Math.min(lastTick(),tick+FPS*dt*(slow?.rate??speed));
+  openRead(prev);
+  if(slow&&tick>=slow.kick){
+    slow=null;
+    display();
+  }
+  if(slow)readClock();
+  for(const e of match.events)if(e.f>prev&&e.f<=tick&&kicker(e))cue('kick');
+  if(tick>=lastTick())return finish();
+  if(index!==currentFrame().index){
+    loadDraft(currentFrame().index);display();
+  }
+  if(Math.floor(prev)!==Math.floor(tick)){
+    const v=currentFrame(),last=match.frames[Math.floor(prev)];
+    opposition(v);
+    if(slow||Math.floor(prev/6)!==Math.floor(tick/6)||v.rush!==last.rush||v.fourTask!==last.fourTask)liveCopy();
+  }
+  clockFace();
+}
+for(const [name,offset] of [['실전 경기',4],['기본 훈련',0]]){
+  const group=document.createElement('optgroup');
+  group.label=name;
+  shapes.slice(offset,offset+4).forEach((s,i)=>group.append(new Option(s.name,String(i+offset))));
+  el('fixture').append(group);
+}
+const changeScene=delta=>{
+  const base=plan.tactic?4:0;
+  stage(base+(plan.scene+delta+4)%4,false);
+};
+el('fixture').onchange=()=>stage(Number(el('fixture').value));
+for(const [i,level] of levels.entries())el('level').add(new Option(level.name,String(i)));
+el('level').onchange=()=>{
+  plan={...plan,level:Number(el('level').value)};
+  stage(plan.scene);
+};
+el('prev').onclick=()=>changeScene(-1);
+el('next').onclick=()=>changeScene(1);
+el('restart').onclick=()=>stage(plan.scene);
+el('sound').onclick=()=>{
+  soundOn=!soundOn;
+  el('sound').setAttribute('aria-pressed',String(soundOn));
+  if(soundOn){audioReady();cue('tap')}
+};
+for(const key of squadKeys)el(key).onclick=()=>selectPlayer(key);
+el('play').onclick=play;
+el('zero').onclick=()=>{cue('rewind');decision(0)};
+el('earlier').onclick=()=>timing(-FPS/2);
+el('later').onclick=()=>timing(FPS/2);
+el('undo').onclick=()=>{
+  const back=edits.pop();
+  if(!back)return;
+  draft=back.draft;active=back.active;
+  recall=back.recall;
+  show(back.mode,back.tick);cue('rewind');
+};
+el('burst').onclick=()=>change(breakTogether(draft));
+el('recall').onclick=()=>change(nextOrder(currentFrame(),!recall),false,!recall);
+el('back').onclick=()=>{
+  const i=currentFrame().index;
+  decision(tick>match.startsAt[i]?i:Math.max(0,i-1));cue('rewind');
+};
+el('loft').onclick=()=>change({...draft,high:!draft.high},true);
+el('speed').onclick=()=>{
+  speed=speed===1?2:speed===2 ? .5 : 1;
+  el('speed').textContent=speed+'×';
+};
+timeline.addEventListener('pointerdown',()=>{if(mode==='go')pauseAt(tick)});
+timeline.oninput=()=>mode==='compare'?compareAt(showOld,Number(timeline.value)):pauseAt(Number(timeline.value));
+el('actions').onclick=e=>{
+  const id=e.target.closest('button')?.id;
+  if(!id)return;
+  audioReady();
+  if(id.startsWith('send-'))sendPass(id.slice(5));
+  else if(id==='quick')sendPass(draft.to,true);
+  else if(id==='compare')compareAt(false,comparisonMoment());
+  else if(id==='before'||id==='after')compareAt(id==='before',tick);
+  else if(id==='done')finish(false);
+  else if(id==='pause')play();
+  else if(id==='skip')finish();
+  else if(id==='redo')retryAttack();
+  else if(id==='newPlay')stage(plan.scene,false);
+  else if(id==='retry')decision(Math.min(plan.plays.length-1,currentFrame().index));
+  else if(id==='zeroEdit')decision(0);
+  else pick(id.replace('to-',''));
+};
+</script>
+<script>
+'use strict';
+let H=686, unit=1, depth=1, raster=1;
+const backdrop=document.createElement('canvas');
+const ink='#091828', lime='#deff62', chalk='#fffef3';
+const perspective=y=>.866+y*.00024;
+function project(x,y,z=0){
+  return {x:500+(x-500)*perspective(y),y:LINE*unit+(y-LINE)*depth-z*unit};
+}
+function fromScreen(e){
+  const r=canvas.getBoundingClientRect();
+  const y=((e.clientY-r.top)*1000/r.width-LINE*unit)/depth+LINE;
+  return {x:clamp(500+((e.clientX-r.left)*1000/r.width-500)/perspective(y),47,953),y:clamp(y,45,661)};
+}
+const boundRun=p=>({x:clamp(p.x,66,934),y:clamp(p.y,168,652)});
+function line(c,points,color,width,dash=[]){
+  c.beginPath();c.lineWidth=width;c.strokeStyle=color;c.setLineDash(dash);
+  for(const p of points)c.lineTo(p.x,p.y);
+  c.stroke();c.setLineDash([]);
+}
+function poly(c,points,color){
+  c.beginPath();for(const p of points)c.lineTo(p.x,p.y);
+  c.closePath();c.fillStyle=color;c.fill();
+}
+function oval(c,pos,rx,ry,color,w=0){
+  c.beginPath();c.ellipse(pos.x,pos.y,rx,ry,0,0,Math.PI*2);
+  if(w){c.strokeStyle=color;c.lineWidth=w;c.stroke()}else{c.fillStyle=color;c.fill()}
+}
+function box(c,x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+function letters(c,word,x,y,size,color,font='Arial, sans-serif'){
+  c.fillStyle=color;c.textAlign='center';c.textBaseline='middle';c.font='900 '+size+'px '+font;c.fillText(word,x,y);
+}
+function stadium(){
+  const c=backdrop.getContext('2d',{alpha:false});
+  c.setTransform(raster,0,0,raster,0,0);
+  let seed=248;
+  const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+  const stripes=['#208c59','#249862','#239760','#208c59'];
+  for(let i=-2;i<10;i++){
+    const low=project(500,LINE+i*72).y;
+    box(c,0,low,1000,72*depth+1,stripes[(i+4)%4]);
+  }
+  for(let i=0;i<21;i++){
+    const x=i*60-120;
+    poly(c,[project(x,80),project(x+30,80),project(x+30,730),project(x,730)],'#04333506');
+  }
+  for(let i=0;i<12800;i++){
+    const x=random()*1000, y=random()*H;
+    box(c,x,y,random()*3+1,random()*1.9+.6,i%3?'#01313410':'#dbffb21a');
+  }
+  const vignette=c.createRadialGradient(478,H*.59,120,500,H*.5,690);
+  vignette.addColorStop(0,'#d1ff890b');vignette.addColorStop(.70,'#08263017');vignette.addColorStop(1,'#09172a77');
+  box(c,0,0,1000,H,vignette);
+  const marking='#edffebbd';
+  const mark=(xy,w=3.7)=>line(c,xy.map(([x,y])=>project(x,y)),marking,w);
+  c.lineJoin='round';
+  mark([[43,720],[43,LINE],[957,LINE],[957,720]]);
+  mark([[171,LINE],[171,469],[829,469],[829,LINE]]);
+  mark([[284,LINE],[284,277],[716,277],[716,LINE]]);
+  const arc=[];
+  for(let i=0;i<=60;i++){
+    const t=Math.PI*(.2+i/100);
+    arc.push([500+167*Math.cos(t),375+160*Math.sin(t)]);
+  }
+  mark(arc);
+  for(const side of [1,-1]){
+    const corn=[];
+    for(let i=0;i<=16;i++){
+      const t=i/32*Math.PI;
+      corn.push([500+side*(457-28*Math.cos(t)),LINE+28*Math.sin(t)]);
+    }
+    mark(corn,3.1);
+    const p=project(500+side*457,LINE);
+    box(c,p.x-2,p.y-45*unit,4,46*unit,chalk);
+    poly(c,[{x:p.x,y:p.y-46*unit},{x:p.x+side*22,y:p.y-40*unit},{x:p.x,y:p.y-30*unit}],lime);
+  }
+  oval(c,project(500,375),6,5,marking);
+  const shade=c.createLinearGradient(0,70*unit,0,220*unit);
+  shade.addColorStop(0,'#031722aa');shade.addColorStop(1,'#03172200');
+  box(c,0,72*unit,1000,148*unit,shade);
+  c.save();c.scale(1,unit);
+  box(c,0,0,1000,80,'#0d2033');
+  const shirts=['#1465a5','#3287bd','#aad2e4','#eaefe2','#1c405b','#284766','#233f5d','#2e6bac','#deed71'];
+  for(let row=0;row<4;row++){
+    box(c,0,2+row*12,1000,2,'#324654');
+    for(let j=-1;j<87;j++){
+      const x=(j+row%2*.5)*12;
+      if((j+5)%23<1.9 || random()>.96)continue;
+      const y=-6+row*12+Math.floor(random()*5);
+      box(c,x+2,y+2,7,6,'#11263a');box(c,x+3,y+2,5,5,random()<.52?'#cca688':'#825849');
+      box(c,x+3,y,5,3,'#1d2332');
+      box(c,x+1,y+7,9,6,shirts[Math.floor(random()*shirts.length)]);
+      if(random()<.08)box(c,x-1,y-1,12,2,random()<.5?'#d5faff':lime);
+    }
+  }
+  box(c,0,43,1000,4,'#7b9aa3');box(c,0,47,1000,34,'#0c2232');
+  box(c,0,76,1000,3,'#071a29');box(c,0,81,1000,3,'#d5eee44a');
+  for(let i=0;i<7;i++){
+    const x=-5+i*157;
+    box(c,x,48,153,26,i%2?lime:'#182f47');
+    c.save();c.translate(x+76,62);c.transform(1,0,-.18,1,0,0);
+    if(i%2)letters(c,'OFF THE BALL',0,0,16,'#0c2532','Impact, Arial, sans-serif');
+    else {
+      for(let j=-2;j<=2;j++){
+        const xl=j*21;poly(c,[{x:xl-6,y:-7},{x:xl+3,y:-7},{x:xl+9,y:0},{x:xl+3,y:7},{x:xl-6,y:7},{x:xl,y:0}],j%2?'#5990a8':'#fafce8');
+      }
+    }
+    c.restore();
+  }
+  // Netting tapers into the back of the goal.
+  const l=project(LEFT,LINE).x,r=project(RIGHT,LINE).x;
+  poly(c,[{x:l,y:144},{x:r,y:144},{x:r+43,y:167},{x:l+43,y:167}],'#072c3166');
+  for(let j=0;j<24;j++)line(c,[{x:l+j*10,y:144},{x:l+43+j*10,y:167}],'#0a322e44',1);
+  box(c,l+10,54,r-l-20,66,'#123334cc');
+  poly(c,[{x:l,y:83},{x:l+11,y:54},{x:r-11,y:54},{x:r,y:83}],'#d8f7f080');
+  for(let j=0;j<=24;j++){
+    const t=j/24,x=mix(l+10,r-10,t);
+    line(c,[{x,y:119},{x,y:54},{x:mix(l,r,t),y:83}],'#dae7e1ae',1.22);
+  }
+  for(let j=0;j<9;j++)box(c,l+10,55+j*8,r-l-20,1.25,'#dae7e1ad');
+  for(const side of [l,r]){
+    const d=side===l?10:-10;
+    for(let k=0;k<=7;k++)line(c,[{x:side,y:82+k*9},{x:side+d,y:54+k*9}],'#dbeaedb8',1);
+    line(c,[{x:side,y:142},{x:side+d,y:117},{x:side+d,y:54},{x:side,y:82}],'#dae9df',2);
+  }
+  line(c,[{x:l+10,y:54},{x:r-10,y:54}],'#ebfff7',2.5);
+  line(c,[{x:l+2,y:146},{x:l+2,y:84},{x:r+2,y:84},{x:r+2,y:146}],'#091c3299',9);
+  line(c,[{x:l,y:146},{x:l,y:81},{x:r,y:81},{x:r,y:146}],'#fffef4',6.5);
+  c.restore();
+}
+function resize(){
+  const r=canvas.getBoundingClientRect();
+  if(!r.width||!r.height)return;
+  H=1000*r.height/r.width;
+  unit=clamp(1+(1000-r.width)/1400,1,1.47);
+  depth=(H-LINE*unit)/(686-LINE);
+  raster=Math.min(2.2,Math.max(1,window.devicePixelRatio*r.width/1000));
+  canvas.width=backdrop.width=Math.round(1000*raster);
+  canvas.height=backdrop.height=Math.round(H*raster);
+  stadium();draw();
+}
+</script>
+<script>
+'use strict';
+const squad={
+  wing:  ['7','#efae74','#352135'], nine:['9','#8e4b30','#241b26'], ten:['10','#efac79','#aa5525'],
+  four:['4','#f0aa70','#421e19'], five:['5','#a65a3d','#211c21'],
+  six:['6','#f1b579','#302139'], two:['2','#b07756','#251c27'], keeper:['1','#f9bd8a','#77432f']
+};
+const blue=['#256efa','#1044a2','#64c4ff'], red=['#f63d46','#9e2135','#ff9072'], gold=['#ffbb22','#d65f13','#ffe990'];
+const team=k=>k==='keeper'?gold:squadKeys.includes(k)?blue:red;
+function player(k,v,prev,active){
+  const pos=v[k],p=project(pos.x,pos.y),s=unit*perspective(pos.y);
+  const [n,skin,hair]=squad[k],[base,dark,light]=team(k);
+  const running=prev&&distance(pos,prev[k])>.2;
+  const stretch=k==='keeper'&&v.shot&&running;
+  const shoot=tape().events.some(e=>e.who===k&&kicker(e)&&tick>=e.f&&tick<e.f+7);
+  const walk=running?Math.sin(tick*.41+Number(n)):0;
+  const lively=mode==='ready'||mode==='go';
+  const bounce=running?Math.abs(walk)*3:lively?Math.sin(seconds*3.5+Number(n))*1.1:0;
+  const tilt=running?clamp((pos.x-prev[k].x)*.025,-.10,.10):0;
+  ctx.save();ctx.translate(p.x,p.y);ctx.scale(s,s);
+  oval(ctx,{x:8,y:0},23,7,'#042b368a');
+  if(active){
+    oval(ctx,{x:0,y:0},32,13,'#12313285');
+    oval(ctx,{x:0,y:0},32,13,lime,3.6);
+    const y=-89+3*Math.sin(5*seconds);
+    poly(ctx,[{x:-13,y},{x:13,y},{x:0,y:y+15}],ink);
+    poly(ctx,[{x:-10,y:y+1},{x:10,y:y+1},{x:0,y:y+12}],lime);
+  }
+  ctx.rotate(stretch?Math.sign(pos.x-prev[k].x)*.76:tilt);
+  const rect=(x,y,w,h,color)=>box(ctx,x,y,w,h,color);
+  for(const side of [-1,1]){
+    const foot=side*8+walk*2, high=shoot&&side===1?12:Math.max(0,walk*side)*9;
+    rect(foot-5,-22-high,11,23,ink);
+    rect(foot-3,-21-high,7,7,skin);
+    rect(foot-3,-15-high,7,10,team(k)===blue?'#f6fbff':base);
+    rect(foot-3,-14-high,7,2,team(k)===blue?base:'#fffde8');
+    rect(foot-6+side*2,-6-high,13,7,ink);rect(foot-5+side*2,-4-high,10,3,k==='nine'?'#fe8b52':'#b6e5dd');
+  }
+  ctx.translate(0,-bounce);
+  rect(-15,-31,30,15,ink);rect(-12,-28,24,9,k==='keeper'?'#282e43':team(k)===red?'#fff5da':'#18306b');
+  rect(-1,-22,3,6,ink);
+  for(const side of [-1,1]){
+    ctx.save();ctx.translate(side*13,-43);ctx.rotate(-side*(k==='keeper'?1.04:.32)-walk*.45);
+    rect(-6,-5,12,25,ink);rect(-4,6,8,11,skin);
+    rect(-5,-3,10,12,base);rect(-5,5,10,3,light);
+    if(k==='keeper')rect(-6,12,13,10,chalk);
+    ctx.restore();
+  }
+  rect(-13,-49,26,24,ink);rect(-16,-46,32,18,ink);
+  rect(-13,-45,26,16,base);rect(-11,-48,22,21,base);
+  rect(-13,-45,3,17,light);rect(9,-45,4,17,dark);
+  rect(-11,-30,21,3,dark);rect(-9,-47,18,2,light);
+  ctx.lineWidth=2.9;ctx.strokeStyle=k==='keeper'?light:dark;
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.font='900 17px "Arial Narrow",Arial,sans-serif';
+  ctx.strokeText(n,0,-36);ctx.fillStyle=k==='keeper'?ink:chalk;ctx.fillText(n,0,-36);
+  rect(-12,-65,24,16,ink);rect(-9,-68,18,21,ink);rect(-14,-58,28,8,ink);
+  rect(-12,-57,24,5,skin);rect(-8,-60,16,12,skin);
+  rect(-10,-64,20,11,hair);rect(-8,-66,16,7,hair);
+  rect(-7,-54,14,3,hair);
+  rect(-8,-64,10,3,'#fff7c526');
+  if(k==='nine'||k==='four'){rect(-10,-65,5,6,hair);rect(-6,-69,8,6,hair);rect(3,-67,6,3,hair)}
+  if(k==='ten'){rect(-2,-70,8,5,ink);rect(-1,-69,6,5,hair)}
+  if(team(k)!==blue){
+    rect(-8,-59,16,8,skin);rect(-6,-57,3,3,ink);rect(3,-57,3,3,ink);
+    rect(-4,-62,6,4,hair);
+  }
+  ctx.restore();
+}
+function drawBall(v){
+  const b=v.ball,base=project(b.x,b.y);
+  const s=unit*(1+b.z*.0027);
+  oval(ctx,{x:base.x+3,y:base.y+2},10*unit,4.5*unit,'#04203874');
+  if(v.flying){
+    const pts=[];
+    for(let i=Math.max(0,Math.floor(tick)-9);i<=Math.floor(tick);i++){
+      const a=tape().frames[i].ball;pts.push(project(a.x,a.y,a.z+9));
+    }
+    line(ctx,pts,'#fcffda59',5*unit);
+  }
+  const p=project(b.x,b.y,b.z+9);
+  ctx.save();ctx.translate(p.x,p.y);ctx.scale(s,s);ctx.rotate(tick*.2);
+  oval(ctx,{x:0,y:0},12,12,ink);oval(ctx,{x:0,y:0},9.8,9.8,'#c0d2e3');
+  oval(ctx,{x:-1.6,y:-1.6},8.3,8.3,chalk);
+  for(let i=0;i<5;i++){
+    ctx.rotate(Math.PI*.4);
+    poly(ctx,[{x:-3,y:-10},{x:3,y:-10},{x:1.7,y:-7},{x:-2,y:-7}],ink);
+  }
+  poly(ctx,[{x:-4,y:-1},{x:0,y:-4},{x:4,y:-1},{x:2.6,y:3},{x:-2.6,y:3}],ink);
+  ctx.restore();
+}
+function label(pos,word,color=lime){
+  ctx.save();ctx.translate(pos.x,pos.y);ctx.scale(unit,unit);
+  ctx.font='900 18px "Malgun Gothic",sans-serif';
+  const w=ctx.measureText(word).width+28;
+  const x=clamp(0,w/2+5-pos.x/unit,(1000-pos.x)/unit-w/2-5);
+  ctx.beginPath();ctx.roundRect(x-w/2,-17,w,34,6);ctx.fillStyle=ink;ctx.fill();
+  letters(ctx,word,x,1,18,color,'"Malgun Gothic", sans-serif');ctx.restore();
+}
+function reticle(at,color,r=33){
+  const p=project(at.x,at.y);
+  const pulse=4*Math.sin(seconds*4.9);
+  oval(ctx,p,(r+pulse)*unit,(r+pulse)*.58*unit,color+'43');
+  oval(ctx,p,(r+pulse)*unit,(r+pulse)*.58*unit,color,3.3*unit);
+  const d=8*unit;
+  line(ctx,[{x:p.x-d,y:p.y},{x:p.x+d,y:p.y}],color,3.5*unit);
+  line(ctx,[{x:p.x,y:p.y-d},{x:p.x,y:p.y+d}],color,3.5*unit);
+}
+function arrow(start,end,color){
+  const dx=end.x-start.x,dy=end.y-start.y,len=Math.hypot(dx,dy);
+  if(len<50*unit)return;
+  const u=dx/len,v=dy/len,pt={x:end.x-30*unit*u,y:end.y-30*unit*v};
+  ctx.save();ctx.lineDashOffset=-seconds*31;
+  line(ctx,[start,pt],color,3.5*unit,[11*unit,9*unit]);
+  ctx.translate(pt.x,pt.y);ctx.rotate(Math.atan2(dy,dx));
+  poly(ctx,[{x:4,y:0},{x:-13*unit,y:-9*unit},{x:-13*unit,y:9*unit}],color);
+  ctx.restore();
+}
+</script>
+<script>
+'use strict';
+const atFeet=p=>project(p.x,p.y);
+const amber='#ffcc79';
+function pathGuide(v,k,until,order){
+  const start=Math.floor(tick)-atStart(),path=[atFeet(v[k])];
+  let p=v[k];
+  for(let f=start;f<until;f++){
+    p=runner(p,order,k,f);
+    if(f%4===0&&distance(p,v[k])>1)path.push(atFeet(p));
+  }
+  if(distance(v[k],p)<10)return;
+  const color=k===active?lime:'#aff1ff';
+  const end=atFeet(p);
+  path.push(end);
+  line(ctx,path,'#0b384981',7*unit);
+  line(ctx,path,color,3.2*unit);
+  const near=path[Math.max(0,path.length-6)];
+  ctx.save();ctx.translate(end.x,end.y);ctx.rotate(Math.atan2(end.y-near.y,end.x-near.x));ctx.scale(unit,unit);
+  poly(ctx,[{x:7,y:0},{x:-12,y:-9},{x:-9,y:0},{x:-12,y:9}],color);
+  ctx.restore();
+  if(k===active)reticle(p,lime,19);
+}
+function planGuides(v){
+  const original=match.frames[atStart()];
+  const order=v.opening?followOpening(draft,v.opening):draft;
+  const boot=foot(roll(original[draft.who],order,draft.who,draft.hold));
+  const passing=isPass(draft);
+  let target,secondsLeft=0;
+  if(passing){
+    const p=roll(original[draft.to],order,draft.to,draft.hold);
+    target=receiveAt(boot,p,order);
+    secondsLeft=distance(boot,target)/passSpeed(draft,distance(boot,target));
+  }
+  const frames=draft.hold+Math.round(secondsLeft*FPS);
+  for(const k of squadKeys)pathGuide(v,k,frames,order);
+  if(!v.flying&&passing){
+    if(draft.high){
+      const arc=serve(boot,target,0,'loft',draft.who,passSpeed(draft,distance(boot,target)));
+      const points=[];
+      for(let i=0;i<=24;i++){
+        const a=flightAt(arc,i*arc.d*FPS/arc.speed/24);
+        points.push(project(a.x,a.y,a.z));
+      }
+      line(ctx,points,chalk,3.3*unit,[9*unit,9*unit]);
+    }else arrow(atFeet(boot),atFeet(target),chalk);
+    reticle(target,chalk,22);
+  }
+  if(draft.to==='shot'&&!v.flying){
+    const from=atFeet(boot),a=project(LEFT+7,LINE),b=project(RIGHT-7,LINE);
+    poly(ctx,[a,b,from],'#fcffec21');
+    line(ctx,[a,from,b],'#ffffeeb8',2*unit,[9*unit,8*unit]);
+  }
+  if(cursor&&cursor.y>LINE+17){
+    const pos=boundRun(cursor);
+    line(ctx,[atFeet(v[active]),atFeet(pos)],lime,2.6*unit,[6*unit,7*unit]);
+    reticle(pos,lime,17);
+  }
+}
+// A shaded patch shows where the remembered pass arrived, not a prediction
+// of the next kick. Only the defence's current assignments survive kickoff.
+function scouting(v){
+  for(const a of assignments(plan.watch)){
+    const p=atFeet(a),back=atFeet(v[a.back]);
+    const r=attentionRadius(a),x=r*perspective(a.y)*.75,y=r*depth*.42;
+    ctx.save();
+    ctx.beginPath();ctx.ellipse(p.x,p.y,x,y,0,0,Math.PI*2);
+    ctx.fillStyle='#ff7e5d2b';ctx.fill();
+    ctx.setLineDash([8*unit,5*unit]);ctx.strokeStyle='#ffce88';ctx.lineWidth=2.5*unit;ctx.stroke();
+    ctx.clip();
+    for(let i=-x-y;i<x+y;i+=17*unit){
+      line(ctx,[{x:p.x+i,y:p.y+y},{x:p.x+i+y*2,y:p.y-y}],'#ffcd8a2e',3*unit);
+    }
+    ctx.restore();
+    line(ctx,[back,p],amber,2.5*unit,[5*unit,5*unit]);
+    oval(ctx,back,28*unit,11*unit,amber,3*unit);
+  }
+}
+function guardLabel(v,k,word){
+  const p=atFeet(v[k]);
+  const side=k==='four'?1:-1;
+  const x=p.x+side*93*unit, y=p.y-47*unit;
+  line(ctx,[{x:p.x+side*21*unit,y:p.y-31*unit},{x:x-side*37*unit,y}],amber,2*unit);
+  label({x,y},word,amber);
+}
+// Show the teammate's new intention only after the run has actually begun.
+// A later hand-drawn order takes over at its own frame.
+function showRun(v){
+  const move=v.opening;
+  if(!move||v.flying)return;
+  const {who,at}=move,track=draft.runs[who];
+  if(track.route.some(o=>o.f>0&&o.f+track.delay<=tick-v.start))return;
+  const p=atFeet(v[who]),end=atFeet(at),color='#89f3ff';
+  const d=distance(p,end);
+  if(d<26*unit)return;
+  const mid={x:mix(p.x,end.x,.46),y:mix(p.y,end.y,.46)};
+  line(ctx,[p,end],'#072938a6',7*unit);
+  line(ctx,[p,end],color,3.6*unit,[10*unit,7*unit]);
+  oval(ctx,end,20*unit,8*unit,'#052538',6*unit);
+  oval(ctx,end,20*unit,8*unit,color,3.5*unit);
+  if(d<92*unit)return;
+  ctx.save();
+  ctx.translate(mid.x,mid.y);
+  ctx.rotate(Math.atan2(end.y-p.y,end.x-p.x));
+  ctx.scale(unit,unit);
+  for(const x of [0,13]){
+    const tip=[{x,y:-9},{x:x+9,y:0},{x,y:9}];
+    line(ctx,tip,ink,8);line(ctx,tip,color,4.5);
+  }
+  ctx.restore();
+}
+function passOptions(v){
+  for(const k of receivers()){
+    const p=atFeet(v[k]), chosen=k===draft.to;
+    const risk=passRisk(k);
+    const color=risk==='ahead'?'#ff9178':risk==='near'?'#ffce68':chosen?lime:chalk;
+    arrow(atFeet(v.ball),p,risk||chosen?color:'#dfecffaf');
+    oval(ctx,p,36*unit,14*unit,ink,6*unit);
+    oval(ctx,p,36*unit,14*unit,color,3.5*unit);
+  }
+  // A short arrow shows a defender's actual last steps, never a future target.
+  const f=Math.floor(tick);
+  for(const k of defenders(v)){
+    const turn=v[k+'Task']==='recover';
+    const earlier=match.frames[Math.max(0,f-(turn?1:14))];
+    const p=atFeet(v[k]),q=atFeet(earlier[k]);
+    if(distance(p,q)<(turn ? .25 : 3))continue;
+    ctx.save();ctx.translate(p.x,p.y);
+    ctx.rotate(Math.atan2(p.y-q.y,p.x-q.x));ctx.scale(unit,unit);
+    const dx=turn?75:clamp(distance(p,q)*3,36,63);
+    ctx.beginPath();
+    ctx.moveTo(18,-2.5);ctx.lineTo(dx-10,-2.5);ctx.lineTo(dx-12,-9);
+    ctx.lineTo(dx+3,0);ctx.lineTo(dx-12,9);ctx.lineTo(dx-10,2.5);
+    ctx.lineTo(18,2.5);ctx.closePath();
+    ctx.strokeStyle=ink;ctx.lineWidth=3;ctx.stroke();
+    ctx.fillStyle=turn?'#ff9d51':amber;ctx.fill();ctx.restore();
+  }
+}
+function marking(v){
+  if(!tick||v.shot)return;
+  for(const k of defenders(v)){
+    const who=markFor(v,k);
+    const here=atFeet(v[k]);
+    if(who){
+      const to=atFeet(v[who]);
+      const task=v[k+'Task'];
+      const color=task==='shadow'?'#ffcf68':task==='mark'?'#ffda83':'#ff9784';
+      line(ctx,[here,to],color+'dc',3.1*unit,[6*unit,5*unit]);
+      oval(ctx,here,25*unit,10*unit,color,2.5*unit);
+    }
+    if(mode==='go'){
+      const pts=[];
+      for(let i=Math.max(0,Math.floor(tick)-46);i<=Math.floor(tick);i+=3)pts.push(atFeet(match.frames[i][k]));
+      line(ctx,pts,'#ffdfb46b',4*unit);
+    }
+    const old=previous?.frames[Math.floor(tick)];
+    if(old&&mode==='go'&&!comparingAttacks()&&distance(old[k],v[k])>46){
+      const before=atFeet(old[k]);
+      oval(ctx,before,17*unit,10*unit,'#ffe7df8a',2*unit);
+      line(ctx,[before,here],'#ffdac7bd',2.5*unit,[5*unit,7*unit]);
+    }
+  }
+}
+// A hidden shirt still has an exposed, selectable number on the touchline side.
+const drawOrder=v=>Object.keys(squad).filter(k=>v[k]).sort((a,b)=>v[a].y-v[b].y);
+function numberPins(v,order){
+  const pins=[];
+  const feet=order.map(k=>atFeet(v[k]));
+  for(let i=0;i<order.length;i++){
+    const k=order[i], p=feet[i];
+    const focus=mode==='compare'&&k===focusBack();
+    if(!focus&&!feet.some((q,j)=>j>i&&Math.abs(q.x-p.x)<33*unit&&q.y-p.y<55*unit))continue;
+    const side=p.x>500?1:-1;
+    const spots=[[51*side,-38],[-51*side,-38],[53*side,-83],[-53*side,-83],[0,-99]];
+    let at;
+    for(const [dx,dy] of spots){
+      at=point(clamp(p.x+dx*unit,23*unit,1000-23*unit),p.y+dy*unit);
+      if(pins.some(pin=>distance(pin.at,at)<35*unit))continue;
+      if(!feet.some(q=>Math.abs(q.x-at.x)<40*unit&&at.y>q.y-86*unit&&at.y<q.y+11*unit))break;
+    }
+    pins.push({k,p,at,focus});
+  }
+  return pins;
+}
+function markers(v,order){
+  for(const {k,p,at,focus} of numberPins(v,order)){
+    const color=team(k)===blue?'#1347ac':k==='keeper'?'#ffce4f':'#a71e37';
+    line(ctx,[{x:p.x,y:p.y-28*unit},at],chalk,2*unit);
+    oval(ctx,at,17*unit,17*unit,color);
+    oval(ctx,at,17*unit,17*unit,k===active&&decisions()?lime:chalk,2*unit);
+    letters(ctx,nums[k],at.x,at.y+unit,18*unit,k==='keeper'?ink:chalk);
+    if(focus){
+      const alt=(showOld?match:previous).frames[Math.floor(tick)];
+      const before=atFeet(alt[k]);
+      oval(ctx,p,34*unit,13*unit,lime,3.5*unit);
+      if(distance(before,p)>36*unit){
+        line(ctx,[before,p],chalk,2.3*unit,[7*unit,7*unit]);
+        oval(ctx,before,26*unit,10*unit,'#ffefd4b5',2.5*unit);
+      }
+    }
+  }
+}
+function cueLabel(v){
+  const e=match.events.findLast(e=>e.f<=tick);
+  if(e?.kind==='leave'&&tick-e.f<32){
+    const p=atFeet(v[e.who]);
+    label({x:p.x,y:p.y+42*unit},nums[e.who]+'번 흘리기',chalk);
+    return;
+  }
+  if(v.shot||tick<30)return;
+  const old=match.frames[Math.floor(tick)-30];
+  for(const a of assignments(plan.watch)){
+    const key=a.back+'Task';
+    if(v[key]==='shadow'&&old[key]!=='shadow'){
+      guardLabel(v,a.back,nums[a.back]+' → '+nums[a.who]);return;
+    }
+  }
+  if(v.mark&&v.mark!==old.mark&&v.fourTask==='mark'&&distance(v.four,v[v.mark])<202){
+    const p=atFeet(v.four);
+    label({x:p.x,y:Math.max(96*unit,p.y-85*unit)},'4번 → '+nums[v.mark]+'번',amber);
+  }
+}
+function celebration(){
+  ctx.save();
+  for(let k=0;k<72;k++){
+    const p=(age*(.48+(k%5)*.055)+k*.057)%1;
+    const x=(k%2?1:-1)*(Math.sin(1.2+p*1.8)*(40+k*31%351)+50)+500;
+    const y=(42+p*500)*(H/686);
+    ctx.save();ctx.translate(x,y);ctx.rotate(k+age*6);
+    box(ctx,-4,-7,7,14,[lime,'#8febff',chalk,'#ffbf56'][k%4]);
+    ctx.restore();
+  }
+  ctx.translate(500,H*.61);ctx.scale(unit,unit);ctx.transform(1,0,-.18,1,0,0);
+  const b=1+Math.max(0,.25-age)*1.5;ctx.scale(b,b);
+  box(ctx,-158,-50,316,100,ink);
+  const decider=winner();
+  box(ctx,-158,44,316,6,decider?amber:lime);
+  if(decider)letters(ctx,'결승골!',0,-1,67,amber,'"Malgun Gothic",sans-serif');
+  else letters(ctx,'GOAL!',0,-1,83,lime,'Impact,Arial,sans-serif');
+  ctx.restore();
+}
+// The stripe is the live second-last-opponent/ball line. During flight
+// we hide it, since the decision has already been made at the kick.
+function drawLineOfPlay(v){
+  const foul=offsideFrame();
+  if(!v.tactic||v.flying||v.shot||mode==='result'&&!foul)return;
+  if(!foul&&draft.to==='shot'&&mode!=='compare')return;
+  const y=offsideLine(v),a=project(44,y),b=project(956,y);
+  const stepping=v.fourTask==='step',warn=squadKeys.filter(k=>k!==v.owner&&beyondLine(v,k));
+  const near=mode==='go'&&isPass(draft)&&passRisk(draft.to)==='near';
+  const color=foul?'#ff826e':stepping||near?'#ffb04a':'#ffce78';
+  if(near){
+    const p=atFeet(v[draft.to]),on=project(v[draft.to].x,y);
+    const left=clamp(on.x-62*unit,a.x,b.x),right=clamp(on.x+62*unit,a.x,b.x);
+    box(ctx,left,on.y-6*unit,right-left,12*unit,'#ffb93b73');
+    line(ctx,[point(left,on.y),point(right,on.y)],'#ffda68',5*unit);
+    oval(ctx,p,43*unit,18*unit,'#ffcf68',3*unit);
+  }
+  line(ctx,[a,b],'#18292b68',5*unit);
+  line(ctx,[a,b],color,(stepping||foul?3:2)*unit,[12*unit,7*unit]);
+  const flag=v.flip?a:b,side=v.flip?1:-1;
+  line(ctx,[flag,{x:flag.x,y:flag.y-30*unit}],ink,4*unit);
+  line(ctx,[flag,{x:flag.x,y:flag.y-30*unit}],chalk,1.9*unit);
+  poly(ctx,[{x:flag.x,y:flag.y-31*unit},{x:flag.x+side*22*unit,y:flag.y-25*unit},
+    {x:flag.x,y:flag.y-17*unit}],color);
+  if(stepping&&!foul){
+    for(const x of [210,500,790]){
+      const p=project(x,y);
+      for(const d of [8,18])line(ctx,[{x:p.x-10*unit,y:p.y+d*unit},
+        {x:p.x,y:p.y+(d+7)*unit},{x:p.x+10*unit,y:p.y+d*unit}],color,3.5*unit);
+    }
+  }
+  for(const k of warn){
+    const p=atFeet(v[k]),on=project(v[k].x,y);
+    line(ctx,[p,on],'#ff8878',3.6*unit);
+    if(!slow)oval(ctx,p,38*unit,15*unit,'#ff7965',4.2*unit);
+  }
+}
+function showShape(v){
+  if(v.tactic==='zone'){
+    for(const x of [375,625]){
+      const a=project(x-104,225),b=project(x+104,225),c=project(x+104,335),d=project(x-104,335);
+      poly(ctx,[a,b,c,d],'#ffa96920');
+      line(ctx,[d,a,b,c],amber+'af',2*unit,[7*unit,6*unit]);
+    }
+  }else if(v.tactic==='man'){
+    const [left,right]=['ten','nine'].sort((a,b)=>v[a].x-v[b].x);
+    for(const [k,target] of [['four',right],['five',left]]){
+      line(ctx,[atFeet(v[k]),atFeet(v[target])],amber,2.6*unit,[6*unit,6*unit]);
+    }
+  }else if(v.tactic==='press'){
+    const nearest=defenders(v).reduce((a,b)=>distance(v[a],v.ball)<distance(v[b],v.ball)?a:b);
+    arrow(atFeet(v[nearest]),atFeet(v.ball),'#ffac70');
+  }
+}
+// The dotted trail follows the marker's recorded route. A short ring
+// at the receiver shows which player actually got the extra space.
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+function openLane(v,pull){
+  const {back,runner}=pull;
+  const start=match.frames[v.start-1].start;
+  const path=[];
+  for(let i=start;i<v.start;i+=4)path.push(atFeet(match.frames[i][back]));
+  const now=atFeet(v[back]),p=atFeet(v[v.owner]);
+  path.push(now);
+  ctx.save();
+  ctx.globalAlpha=clamp((2.3-age)*2,0,1);
+  oval(ctx,path[0],23*unit,10*unit,'#ffe6baab',2*unit);
+  line(ctx,path,'#49382080',6*unit);
+  line(ctx,path,amber,3.5*unit,[6*unit,5*unit]);
+  line(ctx,[now,atFeet(v[runner])],amber,3*unit,[5*unit,4*unit]);
+  oval(ctx,now,30*unit,13*unit,amber,3*unit);
+  const t=reducedMotion.matches?1:clamp(age/.64,0,1);
+  const r=(46+30*t)*unit;
+  oval(ctx,p,r,r*.41,'#ddff6230');
+  oval(ctx,p,r,r*.41,lime,2.6*unit);
+  if(t<1){
+    ctx.globalAlpha=1-t;
+    for(let i=0;i<12;i++){
+      const a=i*Math.PI/6,x=Math.cos(a),y=.55*Math.sin(a);
+      line(ctx,[point(p.x+x*r,p.y+y*r),point(p.x+x*(r+18*unit),p.y+y*(r+18*unit))],chalk,3*unit);
+    }
+  }
+  ctx.restore();
+}
+function draw(){
+  ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(backdrop,0,0);
+  ctx.setTransform(raster,0,0,raster,0,0);
+  const v=currentFrame(),prev=tape().frames[Math.max(0,Math.floor(tick)-1)];
+  if(mode==='ready'&&plan.watch)scouting(v);
+  if(slow)box(ctx,0,0,1000,H,'#041e3554');
+  if(mode==='ready'&&plan.tactic&&!plan.watch)showShape(v);
+  drawLineOfPlay(v);
+  marking(v);
+  if(mode==='go')showRun(v);
+  if(slow)passOptions(v);
+  if(decisions())planGuides(v);
+  const pull=age<2.3&&spaceWon();
+  if(pull)openLane(v,pull);
+  const order=drawOrder(v);
+  for(const k of order)player(k,v,prev,k===active&&decisions());
+  drawBall(v);
+  markers(v,order);
+  if(pull&&age<2&&!down){
+    const p=atFeet(v[v.owner]);
+    label({x:p.x,y:Math.min(H-25*unit,p.y+65*unit)},'유인 성공!',lime);
+  }
+  if(mode==='ready'&&!down){
+    for(const k of backs){
+      const a=assignments(plan.watch).find(w=>w.back===k);
+      if(!plan.tactic)guardLabel(v,k,styleNames[plan.pair[k]]+(a?' · '+nums[a.who]+'번':''));
+      else if(a)guardLabel(v,k,nums[a.who]+'번 경계');
+    }
+  }
+  if(mode==='go'&&v.rush&&v.flying&&!v.shot){
+    const p=atFeet(v.keeper);
+    oval(ctx,p,33*unit,12*unit,amber,3*unit);
+    label({x:p.x+(p.x<500?-96:96)*unit,y:p.y-38*unit},'전진!',amber);
+  }else if(mode==='go'&&!v.flying&&recovering(v))guardLabel(v,recovering(v),'복귀');
+  else if(mode==='go'&&!slow)cueLabel(v);
+  if(mode==='result'){
+    const final=rounds.length===3&&!reviewing()&&!(canRetry()&&goals()===1);
+    if(match.end==='goal'){
+      if(age<2.1)celebration();
+      else label({x:500,y:H*.77},final?matchTitle():nums[match.owner]+'번  GOAL!');
+    }
+    else{
+      const offender=match.end==='offside'&&match.events.at(-1).who;
+      const p=atFeet(offender?v[offender]:v.ball);
+      oval(ctx,p,29*unit,14*unit,offender?'#ff866a':amber,3*unit);
+      label({x:500,y:H*.78},final?matchTitle():resultCopy()[0],final&&goals()>=2?lime:amber);
+    }
+  }
+}
+function onPlayer(p){
+  const v=currentFrame(),pt=atFeet(p);
+  for(const {k,at} of numberPins(v,drawOrder(v))){
+    if(team(k)===blue&&distance(at,pt)<23*unit)return k;
+  }
+  if(slow){
+    // When two runs cross, prefer the nearest shirt or its exposed number.
+    let nearest,best=Infinity;
+    for(const k of receivers()){
+      const base=atFeet(v[k]),dy=(pt.y-base.y)/unit;
+      if(Math.abs(pt.x-base.x)>39*unit||dy< -78||dy>18)continue;
+      const gap=Math.hypot((pt.x-base.x)/unit,dy+31);
+      if(gap<best){best=gap;nearest=k}
+    }
+    return nearest;
+  }
+  for(const k of squadKeys){
+    const base=atFeet(v[k]);
+    if(Math.abs(pt.x-base.x)<29*unit&&pt.y<=base.y+7*unit&&pt.y>base.y-72*unit)return k;
+  }
+}
+let down=null;
+canvas.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  audioReady();
+  if(slow)return sendPass(onPlayer(fromScreen(e)));
+  if(mode==='go')pauseAt(tick);
+  canvas.setPointerCapture(e.pointerId);
+  down=fromScreen(e);
+  cursor=down;
+  down.who=onPlayer(down);
+  if(down.who)selectPlayer(down.who);
+});
+canvas.addEventListener('pointermove',e=>{
+  if(e.isPrimary&&(down||e.pointerType==='mouse'))cursor=fromScreen(e);
+});
+canvas.addEventListener('pointerleave',()=>{if(!down)cursor=null});
+canvas.addEventListener('lostpointercapture',()=>{down=cursor=null});
+canvas.addEventListener('pointerup',e=>{
+  if(!down||!e.isPrimary)return;
+  const p=fromScreen(e);
+  const selected=down.who;
+  const drag=distance(down,p)>23;
+  down=cursor=null;
+  if(selected&&!drag)return;
+  playAt(p);
+});
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='SELECT'||e.altKey)return;
+  const key=e.key.toLowerCase();
+  if((e.ctrlKey||e.metaKey)&&key==='z'){
+    e.preventDefault();el('undo').click();return;
+  }
+  if(e.ctrlKey||e.metaKey)return;
+  if(key==='r'){stage(plan.scene);return}
+  if(key==='home'){e.preventDefault();decision(0);return}
+  if(e.target===timeline&&key.startsWith('arrow'))return;
+  if(key===' '){e.preventDefault();if(!e.repeat)play();return}
+  const who=squadKeys.find(k=>String(nums[k]%10)===key);
+  if(who){selectPlayer(who);return}
+  if(!decisions())return;
+  if(key==='enter'&&e.target===canvas&&cursor){e.preventDefault();playAt(cursor);return}
+  if(!key.startsWith('arrow'))return;
+  e.preventDefault();canvas.focus({preventScroll:true});
+  const d=e.shiftKey?6:22;
+  const base=cursor||draft.runs[active].route.at(-1);
+  cursor=point(clamp(base.x+(key==='arrowleft'?-d:key==='arrowright'?d:0),66,934),
+    clamp(base.y+(key==='arrowup'?-d:key==='arrowdown'?d:0),168,652));
+});
+let lastTime=0;
+function animation(now){
+  if(!document.hidden){
+    const dt=lastTime?Math.min(.065,(now-lastTime)/1000):0;
+    update(dt);draw();lastTime=now;
+  }
+  requestAnimationFrame(animation);
+}
+document.addEventListener('visibilitychange',()=>{
+  lastTime=0;down=cursor=null;
+  if(document.hidden&&slow){slow.paused=true;display()}
+  else if(document.hidden&&mode==='go')pauseAt(tick);
+});
+stage(4);resize();
+new ResizeObserver(resize).observe(canvas);
+requestAnimationFrame(animation);
+</script>
+<script>if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>
