@@ -1,6 +1,6 @@
-// 밤샘 오락실 hub page, kept for offline start. Build d10aa71474.
-const CACHE = 'hub-d10aa71474', ROOT = new URL('./', self.location).pathname;
-const ICONS = ["off-the-ball/icons/icon-512.png","pop-bakery/icons/icon-512.png","bbang-gundan/icons/icon-512.png","gulp-town/icons/icon-512.png","kungjjak-parade/icons/icon-512.png","dokkaebi-guard/icons/icon-512.png","cookie-tray/icons/icon-512.png","todays-oven/icons/icon-512.png","fresh-bread/icons/icon-512.png","matppang/icons/icon-512.png","sugar-pinball/icons/icon-512.png","donut-rush/icons/icon-512.png","sugar-slash/icons/icon-512.png"];
+// 밤샘 오락실 hub page, kept for offline start. Build 5e907e4f0f.
+const CACHE = 'hub-5e907e4f0f', ROOT = new URL('./', self.location).pathname;
+const ICONS = ["shelf/gulp-town.webp","shelf/matppang.webp","shelf/fresh-bread.webp","shelf/donut-rush.webp","shelf/sugar-slash.webp","shelf/sugar-pinball.webp","shelf/pop-bakery.webp","shelf/cookie-tray.webp","shelf/dokkaebi-guard.webp","shelf/kungjjak-parade.webp","shelf/off-the-ball.webp","shelf/diorama-drift.webp","shelf/todays-oven.webp","shelf/bbang-gundan.webp"];
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', ...ICONS])).catch(() => {})); });
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('hub-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {
