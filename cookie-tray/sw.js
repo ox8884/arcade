@@ -1,5 +1,5 @@
-// 쿠키 한 판: keeps the one game page so it starts offline. Build 019796e6b9.
-const CACHE = 'cookie-tray-019796e6b9', PAGE = './';
+// 쿠키 한 판: keeps the one game page so it starts offline. Build 84fb05ef88.
+const CACHE = 'cookie-tray-84fb05ef88', PAGE = './';
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll([PAGE, 'manifest.webmanifest', 'icons/icon-192.png'])).catch(() => {})); });
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('cookie-tray-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {

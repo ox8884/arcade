@@ -1,5 +1,5 @@
-// 빵 나왔어요!: keeps the one game page so it starts offline. Build f886e4eb4f.
-const CACHE = 'fresh-bread-f886e4eb4f', PAGE = './';
+// 빵 나왔어요!: keeps the one game page so it starts offline. Build c90f736712.
+const CACHE = 'fresh-bread-c90f736712', PAGE = './';
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll([PAGE, 'manifest.webmanifest', 'icons/icon-192.png'])).catch(() => {})); });
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('fresh-bread-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {

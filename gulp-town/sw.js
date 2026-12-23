@@ -1,5 +1,5 @@
-// 꿀꺽 타운: keeps the one game page so it starts offline. Build 3c4988bee1.
-const CACHE = 'gulp-town-3c4988bee1', PAGE = './';
+// 꿀꺽 타운: keeps the one game page so it starts offline. Build e47a2830c2.
+const CACHE = 'gulp-town-e47a2830c2', PAGE = './';
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll([PAGE, 'manifest.webmanifest', 'icons/icon-192.png'])).catch(() => {})); });
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('gulp-town-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {

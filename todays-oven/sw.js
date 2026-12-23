@@ -1,5 +1,5 @@
-// 부풀어라: keeps the one game page so it starts offline. Build be8bb1ac90.
-const CACHE = 'todays-oven-be8bb1ac90', PAGE = './';
+// 부풀어라: keeps the one game page so it starts offline. Build 541dc6a62b.
+const CACHE = 'todays-oven-541dc6a62b', PAGE = './';
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll([PAGE, 'manifest.webmanifest', 'icons/icon-192.png'])).catch(() => {})); });
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('todays-oven-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {

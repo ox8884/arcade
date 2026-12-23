@@ -1,5 +1,5 @@
-// 빵빵 군단: keeps the one game page so it starts offline. Build 11fa2bd03f.
-const CACHE = 'bbang-gundan-11fa2bd03f', PAGE = './';
+// 빵빵 군단: keeps the one game page so it starts offline. Build d61e439d75.
+const CACHE = 'bbang-gundan-d61e439d75', PAGE = './';
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll([PAGE, 'manifest.webmanifest', 'icons/icon-192.png'])).catch(() => {})); });
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('bbang-gundan-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {
