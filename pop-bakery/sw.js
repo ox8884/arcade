@@ -1,5 +1,5 @@
-// 팝 베이커리: keeps the one game page so it starts offline. Build 421a794b57.
-const CACHE = 'pop-bakery-421a794b57', PAGE = './';
+// 팝 베이커리: keeps the one game page so it starts offline. Build d56f5a7515.
+const CACHE = 'pop-bakery-d56f5a7515', PAGE = './';
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll([PAGE, 'manifest.webmanifest', 'icons/icon-192.png'])).catch(() => {})); });
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('pop-bakery-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {

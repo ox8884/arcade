@@ -1,5 +1,5 @@
-// 오프 더 볼: keeps the one game page so it starts offline. Build c2cc924913.
-const CACHE = 'off-the-ball-c2cc924913', PAGE = './';
+// 오프 더 볼: keeps the one game page so it starts offline. Build f902c6db59.
+const CACHE = 'off-the-ball-f902c6db59', PAGE = './';
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll([PAGE, 'manifest.webmanifest', 'icons/icon-192.png'])).catch(() => {})); });
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('off-the-ball-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {

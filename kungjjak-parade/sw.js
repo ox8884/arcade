@@ -1,5 +1,5 @@
-// 쿵짝 퍼레이드: keeps the one game page so it starts offline. Build b39c1234b8.
-const CACHE = 'kungjjak-parade-b39c1234b8', PAGE = './';
+// 쿵짝 퍼레이드: keeps the one game page so it starts offline. Build 3f4d34a011.
+const CACHE = 'kungjjak-parade-3f4d34a011', PAGE = './';
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll([PAGE, 'manifest.webmanifest', 'icons/icon-192.png'])).catch(() => {})); });
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('kungjjak-parade-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {

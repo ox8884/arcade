@@ -1,5 +1,5 @@
-// 롤링 도넛: keeps the one game page so it starts offline. Build b0c23dd56e.
-const CACHE = 'donut-rush-b0c23dd56e', PAGE = './';
+// 롤링 도넛: keeps the one game page so it starts offline. Build 2c67d42f0f.
+const CACHE = 'donut-rush-2c67d42f0f', PAGE = './';
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll([PAGE, 'manifest.webmanifest', 'icons/icon-192.png'])).catch(() => {})); });
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('donut-rush-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {
